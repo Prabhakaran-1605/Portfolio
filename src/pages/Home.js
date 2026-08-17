@@ -5,14 +5,11 @@ import {
   useTheme,
   Box,
   Stack,
-  Button,
   Chip,
   Divider
 } from "@mui/material";
 import { motion } from "framer-motion";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
-import ArrowRightAltIcon from "@mui/icons-material/ArrowRightAlt";
-import EmailIcon from "@mui/icons-material/Email";
 
 // Animation variants
 const letterVariants = {

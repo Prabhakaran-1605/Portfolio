@@ -1,224 +1,526 @@
-import { 
-    Container, Typography, Table, TableBody, TableCell, TableContainer, 
-    TableRow, Paper, useTheme, Avatar, Box, Grid 
+import React, { useRef } from "react";
+import {
+  Container,
+  Typography,
+  Box,
+  Grid,
+  Chip,
+  Avatar,
+  Stack,
+  useTheme,
 } from "@mui/material";
-import { motion } from "framer-motion";
-
-// Import Local Logos
+import { motion, useScroll, useTransform } from "framer-motion";
+import WorkOutlineRoundedIcon from "@mui/icons-material/WorkOutlineRounded";
+import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
+import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
+import CalendarTodayRoundedIcon from "@mui/icons-material/CalendarTodayRounded";
+import ArrowRightRoundedIcon from "@mui/icons-material/ArrowRightRounded";
 import psgLogo from "../assets/PSG_College_of_Technology_logo.jpeg";
 import vedhhaLogo from "../assets/vvks_logo.jpeg";
 import stPaulsLogo from "../assets/pauls_logo.jpeg";
-import heeddataLogo from "../assets/heeddata_logo.jpeg";
 import infolobLogo from "../assets/infolob_logo.jpeg";
+import { WORK_EXPERIENCE, EDUCATION } from "../data/resumeData";
+import SectionHeader from "../components/motion/SectionHeader";
+import TiltSpotlightCard from "../components/motion/TiltSpotlightCard";
+import { getAccent } from "../theme/accent";
 
-const educationEmojiVariants = {
-    hidden: { opacity: 0, y: -10, scale: 0.8 },
-    visible: {
-        opacity: 1,
-        y: [0, -5, 0], // Small bounce effect
-        scale: [1, 1.2, 1], // Glow effect
-        transition: { duration: 1, repeat: Infinity, repeatType: "reverse", ease: "easeOut" },
-    },
-};
-
-// Animation for 💼 (Rotates + Scale Effect)
-const experienceEmojiVariants = {
-    hidden: { opacity: 0, rotate: 0, scale: 0.8 },
-    visible: {
-        opacity: 1,
-        rotate: [0, 10, -10, 0], // Subtle rotation animation
-        scale: [1, 1.1, 1], // Subtle scaling
-        transition: { duration: 1, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" },
-    },
+const EDU_LOGOS = {
+  psg: psgLogo,
+  hsc: vedhhaLogo,
+  sslc: stPaulsLogo,
 };
 
 function Experience() {
-    const theme = useTheme();
-    const isDarkMode = theme.palette.mode === "dark";
+  const theme = useTheme();
+  const isDark = theme.palette.mode === "dark";
+  const timelineRef = useRef(null);
 
-    return (
-        <Container sx={{ paddingTop: 8 }}>
-            {/* Section Title */}
-            <Typography
-                variant="h4"
-                sx={{
-                    textAlign: "center",
-                    fontWeight: "bold",
-                    color: isDarkMode ? "#ffcc00" : "#1976d2",
-                    mb: 4,
-                    marginTop: "20px",
-                    marginBottom: "50px"
-                }}
-            >
-                <motion.span variants={educationEmojiVariants} initial="hidden" animate="visible" style={{ display: "inline-block" }}>
-                    🎓
-                </motion.span> Education & <motion.span variants={experienceEmojiVariants} initial="hidden" animate="visible" style={{ display: "inline-block" }}>
-                    💼
-                </motion.span> Experience
-            </Typography>
+  // Scroll-linked luminous spine that draws downward as you scroll through experience
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 75%", "end 65%"],
+  });
+  const spineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
-            {/* Two Column Layout */}
-            <Grid container spacing={4} justifyContent="center">
-                {/* Education Table - Left Side */}
-                <Grid item xs={12} md={6}>
-                    <TableContainer 
-                        component={Paper} 
-                        sx={{
-                            borderRadius: 3,
-                            boxShadow: "5px 15px 15px rgba(0,0,0,0.2)",
-                            height: "100%"
-                        }}
+  return (
+    <Box id="experience" sx={{ py: { xs: 8, md: 11 }, position: "relative" }}>
+      <Container maxWidth="lg">
+        <SectionHeader
+          index="02"
+          eyebrow="Experience & Education"
+          title="Career Journey & Academic Foundation"
+          subtitle="Proven delivery as Senior Software Engineer across multi-portal EdTech and enterprise Cloud FinOps platforms."
+        />
+
+        {/* Scroll-Linked Work Experience Spine */}
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, mb: 3.5 }}>
+          <WorkOutlineRoundedIcon
+            sx={{ color: isDark ? "#22D3EE" : "#1D4ED8" }}
+          />
+          <Typography
+            sx={{
+              fontFamily: "'Space Grotesk', sans-serif",
+              fontWeight: 700,
+              fontSize: "1.35rem",
+              color: isDark ? "#F8FAFC" : "#0F172A",
+            }}
+          >
+            Work Experience
+          </Typography>
+        </Box>
+
+        <Box ref={timelineRef} sx={{ position: "relative", pl: { xs: 3.5, md: 5 }, mb: 8 }}>
+          {/* Background track rail */}
+          <Box
+            aria-hidden="true"
+            sx={{
+              position: "absolute",
+              left: { xs: 10, md: 15 },
+              top: 12,
+              bottom: 12,
+              width: "2px",
+              bgcolor: isDark
+                ? "rgba(148,163,184,0.18)"
+                : "rgba(15,23,42,0.14)",
+              borderRadius: "999px",
+            }}
+          />
+
+          {/* Growing scroll-linked luminous rail */}
+          <Box
+            aria-hidden="true"
+            sx={{
+              position: "absolute",
+              left: { xs: 10, md: 15 },
+              top: 12,
+              bottom: 12,
+              width: "2px",
+            }}
+          >
+            <motion.div
+              style={{
+                scaleY: spineScaleY,
+                transformOrigin: "top center",
+                width: "100%",
+                height: "100%",
+                borderRadius: "999px",
+                background: isDark
+                  ? "linear-gradient(180deg, #22D3EE 0%, #8B5CF6 60%, #10B981 100%)"
+                  : "linear-gradient(180deg, #1D4ED8 0%, #6D28D9 60%, #059669 100%)",
+                boxShadow: isDark ? "0 0 14px rgba(34,211,238,0.65)" : "none",
+              }}
+            />
+          </Box>
+
+          <Stack spacing={4}>
+            {WORK_EXPERIENCE.map((exp, idx) => {
+              const eColor = getAccent(exp.accent, isDark);
+              return (
+              <Box key={exp.id} sx={{ position: "relative" }}>
+                {/* Timeline node marker */}
+                <Box
+                  component={motion.div}
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 320,
+                    damping: 20,
+                    delay: idx * 0.1,
+                  }}
+                  sx={{
+                    position: "absolute",
+                    left: { xs: -26, md: -33 },
+                    top: 26,
+                    width: 18,
+                    height: 18,
+                    borderRadius: "50%",
+                    bgcolor: isDark ? "#07080D" : "#F8FAFC",
+                    border: `3px solid ${eColor}`,
+                    boxShadow: isDark ? `0 0 16px ${eColor}88` : `0 0 0 4px ${eColor}1F`,
+                    zIndex: 2,
+                  }}
+                />
+
+                <motion.div
+                  initial={{ opacity: 0, x: 24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <TiltSpotlightCard
+                    accent={exp.accent}
+                    intensity={2}
+                    sx={{ p: { xs: 2.6, sm: 3.4, md: 4 } }}
+                  >
+                    {/* Header Row */}
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: { xs: "column", md: "row" },
+                        justifyContent: "space-between",
+                        alignItems: { xs: "flex-start", md: "flex-start" },
+                        gap: 2,
+                        mb: 2,
+                      }}
                     >
-                        <Typography
-                            variant="h5"
+                      <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+                        {exp.id === "infolob" ? (
+                          <Avatar
+                            src={infolobLogo}
+                            alt={exp.company}
                             sx={{
-                                textAlign: "center",
-                                fontWeight: "bold",
-                                padding: "16px",
-                                background: "linear-gradient(135deg, #ff758c, #ff7eb3)",
-                                color: isDarkMode ? "#fff" : "#000"
+                              width: 56,
+                              height: 56,
+                              borderRadius: "14px",
+                              border: `1.5px solid ${eColor}55`,
+                              bgcolor: "#fff",
                             }}
-                        >
-                            🎓 Education
-                        </Typography>
-                        <Table>
-                            <TableBody>
-                                {/* Education Row 1 */}
-                                <TableRow>
-                                    <TableCell>
-                                        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                                            <Avatar src={psgLogo} alt="PSG College Logo" sx={{ width: 80, height: 80 }} />
-                                            <Box>
-                                                <Typography variant="body1" sx={{ fontWeight: "bold" }}>
-                                                    Bachelor of Engineering in Metallurgical Engineering
-                                                </Typography>
-                                                <Typography variant="body2">PSG College of Technology</Typography>
-                                                <Typography variant="body2" sx={{ fontStyle: "italic" }}>2017</Typography>
-                                                <Typography variant="body2"><strong>CGPA:</strong> 7.23 / 10.0</Typography>
-                                            </Box>
-                                        </Box>
-                                    </TableCell>
-                                </TableRow>
+                          />
+                        ) : (
+                          <Box
+                            sx={{
+                              width: 56,
+                              height: 56,
+                              borderRadius: "14px",
+                              display: "grid",
+                              placeItems: "center",
+                              fontFamily: "'Space Grotesk', sans-serif",
+                              fontWeight: 700,
+                              fontSize: "1.2rem",
+                              color: "#FFFFFF",
+                              background: `linear-gradient(135deg, ${eColor}, #6D28D9)`,
+                              boxShadow: `0 8px 20px ${eColor}38`,
+                              flexShrink: 0,
+                            }}
+                          >
+                            KA
+                          </Box>
+                        )}
+                        <Box>
+                          <Typography
+                            sx={{
+                              fontFamily: "'Space Grotesk', sans-serif",
+                              fontWeight: 700,
+                              fontSize: { xs: "1.15rem", sm: "1.32rem" },
+                              lineHeight: 1.25,
+                              color: isDark ? "#F8FAFC" : "#0F172A",
+                            }}
+                          >
+                            {exp.role}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontWeight: 700,
+                              fontSize: "0.96rem",
+                              color: eColor,
+                              mt: 0.3,
+                            }}
+                          >
+                            {exp.company}
+                          </Typography>
+                        </Box>
+                      </Box>
 
-                                {/* Education Row 2 */}
-                                <TableRow>
-                                    <TableCell>
-                                        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                                            <Avatar src={vedhhaLogo} alt="Vedhha Vikass Logo" sx={{ width: 80, height: 80 }} />
-                                            <Box>
-                                                <Typography variant="body1" sx={{ fontWeight: "bold" }}>
-                                                    Higher Secondary (XII)
-                                                </Typography>
-                                                <Typography variant="body2">Vedhha Vikass Higher Secondary School, Salem</Typography>
-                                                <Typography variant="body2">2013</Typography>
-                                                <Typography variant="body2"><strong>Percentage:</strong> 94.75%</Typography>
-                                            </Box>
-                                        </Box>
-                                    </TableCell>
-                                </TableRow>
-
-                                {/* Education Row 3 */}
-                                <TableRow>
-                                    <TableCell>
-                                        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                                            <Avatar src={stPaulsLogo} alt="ST Paul's Logo" sx={{ width: 80, height: 80 }} />
-                                            <Box>
-                                                <Typography variant="body1" sx={{ fontWeight: "bold" }}>
-                                                    Secondary (X)
-                                                </Typography>
-                                                <Typography variant="body2">ST. Paul’s Higher Secondary School, Salem</Typography>
-                                                <Typography variant="body2">2011</Typography>
-                                                <Typography variant="body2"><strong>Percentage:</strong> 95.4%</Typography>
-                                            </Box>
-                                        </Box>
-                                    </TableCell>
-                                </TableRow>
-                            </TableBody>
-                        </Table>
-                    </TableContainer>
-                </Grid>
-
-                {/* Experience Table - Right Side */}
-                    {/* Experience Table - Right Side */}
-                    <Grid item xs={12} md={6}>
-                    <TableContainer 
-                        component={Paper} 
+                      <Box
                         sx={{
-                            borderRadius: 3,
-                            boxShadow: "5px 15px 15px rgba(0,0,0,0.2)",
-                            height: "100%"
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: { xs: "flex-start", md: "flex-end" },
+                          gap: 0.6,
                         }}
-                    >
-                        <Typography
-                            variant="h5"
-                            sx={{
-                                textAlign: "center",
-                                fontWeight: "bold",
-                                padding: "16px",
-                                background: "linear-gradient(135deg, #a18cd1, #fbc2eb)",
-                                color: isDarkMode ? "#fff" : "#000"
-                            }}
+                      >
+                        <Chip
+                          icon={
+                            <CalendarTodayRoundedIcon
+                              sx={{ fontSize: "14px !important", color: `${eColor} !important` }}
+                            />
+                          }
+                          label={exp.period}
+                          size="small"
+                          sx={{
+                            fontFamily: "'JetBrains Mono', monospace",
+                            fontSize: "0.74rem",
+                            fontWeight: 600,
+                            bgcolor: `${eColor}${isDark ? "1A" : "12"}`,
+                            color: isDark ? "#F8FAFC" : "#0F172A",
+                            border: `1px solid ${eColor}${isDark ? "44" : "3A"}`,
+                          }}
+                        />
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 0.4,
+                            fontSize: "0.84rem",
+                            fontWeight: 500,
+                            color: isDark ? "#CBD5E1" : "#475569",
+                          }}
                         >
-                            💼 Experience
-                        </Typography>
-                        <Table>
-                            <TableBody>
-                                {/* Experience Row 1 */}
-                                <TableRow>
-                                    <TableCell>
-                                        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                                            <Avatar 
-                                                src={heeddataLogo}
-                                                alt="Heeddata Logo"
-                                                sx={{ width: 80, height: 80 }}
-                                            />
-                                            <Box>
-                                                <Typography variant="body1" sx={{ fontWeight: "bold" }}>
-                                                    Software Engineer (Jul 2023 - Present)
-                                                </Typography>
-                                                <Typography variant="body2">Heeddata India Pvt. Ltd., Hyderabad</Typography>
-                                                <Typography variant="body2" sx={{ mt: 1 }}>
-                                                    Heeddata is a multi-cloud cost optimization platform designed to analyze and optimize cloud spending. It provides cost-saving suggestions for AWS, GCP, OCI, and Azure.
-                                                </Typography>
-                                                <Typography variant="body2" sx={{ mt: 1 }}>
-                                                    <strong>Technologies Used:</strong> React.js, TypeScript, Material UI, Redux Toolkit, Node.js, Express.js, MongoDB, SQL, Azure, React Testing
-                                                </Typography>
-                                            </Box>
-                                        </Box>
-                                    </TableCell>
-                                </TableRow>
+                          <LocationOnRoundedIcon sx={{ fontSize: 16, color: eColor }} />
+                          <span>{exp.location}</span>
+                        </Box>
+                      </Box>
+                    </Box>
 
-                                {/* Experience Row 2 */}
-                                <TableRow>
-                                    <TableCell>
-                                        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                                            <Avatar 
-                                                src={infolobLogo}
-                                                alt="Infolob Logo"
-                                                sx={{ width: 80, height: 80 }}
-                                            />
-                                            <Box>
-                                                <Typography variant="body1" sx={{ fontWeight: "bold" }}>
-                                                    Software Engineer (Jan 2023 - Jun 2023)
-                                                </Typography>
-                                                <Typography variant="body2">Infolob Solution Pvt. Ltd., Hyderabad</Typography>
-                                                <Typography variant="body2" sx={{ mt: 1 }}>
-                                                    CloudMonk is a multi-cloud cost optimization platform that provides tailored recommendations for major cloud providers like AWS, GCP, OCI, and Azure.
-                                                </Typography>
-                                                <Typography variant="body2" sx={{ mt: 1 }}>
-                                                    <strong>Technologies Used:</strong> React.js, Material UI, Redux Toolkit, Node.js, Express.js, MongoDB, SQL, Azure, React Testing
-                                                </Typography>
-                                            </Box>
-                                        </Box>
-                                    </TableCell>
-                                </TableRow>
-                            </TableBody>
-                        </Table>
-                    </TableContainer>
-                </Grid>
+                    {/* Project Banner */}
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        gap: 1.2,
+                        p: 1.6,
+                        mb: 2.4,
+                        borderRadius: "12px",
+                        bgcolor: isDark
+                          ? "rgba(255,255,255,0.04)"
+                          : "#F1F5F9",
+                        border: `1px solid ${
+                          isDark
+                            ? "rgba(148,163,184,0.14)"
+                            : "#CBD5E1"
+                        }`,
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: "'JetBrains Mono', monospace",
+                          fontSize: "0.74rem",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.06em",
+                          color: eColor,
+                        }}
+                      >
+                        Project
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontWeight: 700,
+                          fontSize: "0.95rem",
+                          color: isDark ? "#F1F5F9" : "#0F172A",
+                        }}
+                      >
+                        {exp.project}
+                      </Typography>
+                      <Box sx={{ flexGrow: 1 }} />
+                      <Chip
+                        label={exp.badge}
+                        size="small"
+                        sx={{
+                          fontSize: "0.72rem",
+                          fontWeight: 600,
+                          fontFamily: "'JetBrains Mono', monospace",
+                          bgcolor: isDark
+                            ? "rgba(255,255,255,0.08)"
+                            : "#FFFFFF",
+                          color: isDark ? "#E2E8F0" : "#1E293B",
+                          border: isDark ? "none" : "1px solid #CBD5E1",
+                        }}
+                      />
+                    </Box>
+
+                    {/* Bullets */}
+                    <Stack spacing={1.2} sx={{ mb: 2.6 }}>
+                      {exp.highlights.map((bullet, bIdx) => (
+                        <Box
+                          key={bIdx}
+                          sx={{
+                            display: "flex",
+                            alignItems: "flex-start",
+                            gap: 0.8,
+                          }}
+                        >
+                          <ArrowRightRoundedIcon
+                            sx={{
+                              color: eColor,
+                              mt: "2px",
+                              flexShrink: 0,
+                            }}
+                          />
+                          <Typography
+                            variant="body2"
+                            sx={{
+                              color: isDark ? "#E2E8F0" : "#1E293B",
+                              fontSize: "0.95rem",
+                              lineHeight: 1.68,
+                            }}
+                          >
+                            {bullet}
+                          </Typography>
+                        </Box>
+                      ))}
+                    </Stack>
+
+                    {/* Stack Pills */}
+                    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.85 }}>
+                      {exp.stack.map((tech) => (
+                        <Chip
+                          key={tech}
+                          label={tech}
+                          size="small"
+                          sx={{
+                            fontFamily: "'JetBrains Mono', monospace",
+                            fontSize: "0.74rem",
+                            fontWeight: 600,
+                            bgcolor: `${eColor}${isDark ? "16" : "10"}`,
+                            color: isDark ? "#E2E8F0" : "#0F172A",
+                            border: `1px solid ${eColor}${isDark ? "3A" : "33"}`,
+                          }}
+                        />
+                      ))}
+                    </Box>
+                  </TiltSpotlightCard>
+                </motion.div>
+              </Box>
+            );
+            })}
+          </Stack>
+        </Box>
+
+        {/* Education Grid */}
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, mb: 3 }}>
+          <SchoolRoundedIcon sx={{ color: isDark ? "#F5B041" : "#B45309" }} />
+          <Typography
+            sx={{
+              fontFamily: "'Space Grotesk', sans-serif",
+              fontWeight: 700,
+              fontSize: "1.35rem",
+              color: isDark ? "#F8FAFC" : "#0F172A",
+            }}
+          >
+            Education
+          </Typography>
+        </Box>
+
+        <Grid container spacing={2.5}>
+          {EDUCATION.map((edu, idx) => (
+            <Grid item xs={12} md={edu.primary ? 6 : 3} key={edu.id}>
+              <motion.div
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.55, delay: idx * 0.08 }}
+                style={{ height: "100%" }}
+              >
+                <TiltSpotlightCard
+                  accent={edu.primary ? "#F5B041" : "#64748B"}
+                  intensity={4}
+                  sx={{ p: 2.6, display: "flex", flexDirection: "column" }}
+                >
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 1.6 }}>
+                    <Avatar
+                      src={EDU_LOGOS[edu.id]}
+                      alt={edu.institution}
+                      sx={{
+                        width: edu.primary ? 62 : 48,
+                        height: edu.primary ? 62 : 48,
+                        border: `1.5px solid ${
+                          edu.primary
+                            ? "rgba(245,176,65,0.55)"
+                            : "rgba(148,163,184,0.25)"
+                        }`,
+                        bgcolor: "#fff",
+                      }}
+                    />
+                    <Box>
+                      <Typography
+                        sx={{
+                          fontFamily: "'JetBrains Mono', monospace",
+                          fontSize: "0.72rem",
+                          fontWeight: 700,
+                          color: edu.primary
+                            ? isDark
+                              ? "#F5B041"
+                              : "#D97706"
+                            : isDark
+                            ? "#94A3B8"
+                            : "#64748B",
+                        }}
+                      >
+                        {edu.period}
+                      </Typography>
+                      {edu.primary && (
+                        <Chip
+                          label="Undergraduate Degree"
+                          size="small"
+                          sx={{
+                            mt: 0.4,
+                            height: 20,
+                            fontSize: "0.64rem",
+                            fontFamily: "'JetBrains Mono', monospace",
+                            bgcolor: "rgba(245,176,65,0.16)",
+                            color: isDark ? "#FCD34D" : "#B45309",
+                          }}
+                        />
+                      )}
+                    </Box>
+                  </Box>
+
+                  <Typography
+                    sx={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontWeight: 700,
+                      fontSize: edu.primary ? "1.08rem" : "0.96rem",
+                      lineHeight: 1.3,
+                      color: isDark ? "#F8FAFC" : "#0F172A",
+                      mb: 0.6,
+                    }}
+                  >
+                    {edu.degree}
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: isDark ? "#94A3B8" : "#475569",
+                      mb: 1.6,
+                      flexGrow: 1,
+                    }}
+                  >
+                    {edu.institution}
+                  </Typography>
+
+                  <Box
+                    sx={{
+                      pt: 1.2,
+                      borderTop: `1px solid ${
+                        isDark
+                          ? "rgba(148,163,184,0.14)"
+                          : "rgba(15,23,42,0.08)"
+                      }`,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: "'JetBrains Mono', monospace",
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                        color: edu.primary
+                          ? isDark
+                            ? "#F5B041"
+                            : "#B45309"
+                          : isDark
+                          ? "#E2E8F0"
+                          : "#1E293B",
+                      }}
+                    >
+                      {edu.score}
+                    </Typography>
+                  </Box>
+                </TiltSpotlightCard>
+              </motion.div>
             </Grid>
-        </Container>
-    );
+          ))}
+        </Grid>
+      </Container>
+    </Box>
+  );
 }
 
 export default Experience;

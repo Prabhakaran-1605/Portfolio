@@ -1,134 +1,306 @@
 import React, { useRef, useState, useMemo, useEffect } from "react";
-import { Box, CssBaseline, ThemeProvider, createTheme, GlobalStyles } from "@mui/material";
+import {
+  Box,
+  CssBaseline,
+  ThemeProvider,
+  createTheme,
+  GlobalStyles,
+} from "@mui/material";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Experience from "./pages/Experience";
+import Projects from "./pages/Projects";
 import Skills from "./pages/Skills";
+import Credentials from "./pages/Credentials";
 import Testimonial from "./pages/Testimonial";
 import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
-import lightLogo from "./assets/light-mode-logo.png";  // Light mode logo
-import darkLogo from "./assets/dark-mode-logo.png";    // Dark mode logo
+import KineticBackdrop from "./components/motion/KineticBackdrop";
+import ScrollRail from "./components/motion/ScrollRail";
 
 function App() {
-    // State for theme mode (default to dark)
-    const storedTheme = localStorage.getItem("theme") || "dark";
-    const [mode, setMode] = useState(storedTheme);
+  const storedTheme = localStorage.getItem("theme") || "dark";
+  const [mode, setMode] = useState(storedTheme);
+  const [activeSection, setActiveSection] = useState("home");
 
-    // Save theme preference in local storage
-    useEffect(() => {
-        localStorage.setItem("theme", mode);
-    }, [mode]);
+  useEffect(() => {
+    localStorage.setItem("theme", mode);
+  }, [mode]);
 
-    // Create theme based on mode
-    const theme = useMemo(
-        () =>
-            createTheme({
-                palette: {
-                    mode: mode,
-                    ...(mode === "dark"
-                        ? { background: { default: "#121212", paper: "#1e1e1e" }, text: { primary: "#fff" } }
-                        : { background: { default: "#f5f5f5", paper: "#fff" }, text: { primary: "#000" } }
-                    ),
-                },
-            }),
-        [mode]
-    );
+  const theme = useMemo(
+    () =>
+      createTheme({
+        palette: {
+          mode,
+          ...(mode === "dark"
+            ? {
+                primary: { main: "#22D3EE" },
+                secondary: { main: "#8B5CF6" },
+                background: { default: "#07080D", paper: "#0F131E" },
+                text: { primary: "#F8FAFC", secondary: "#94A3B8" },
+              }
+            : {
+                primary: { main: "#0E7490" },
+                secondary: { main: "#6D28D9" },
+                background: { default: "#F8FAFC", paper: "#FFFFFF" },
+                text: { primary: "#0F172A", secondary: "#334155" },
+              }),
+        },
+        typography: {
+          fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+          h1: { fontFamily: "'Space Grotesk', sans-serif" },
+          h2: { fontFamily: "'Space Grotesk', sans-serif" },
+          h3: { fontFamily: "'Space Grotesk', sans-serif" },
+          h4: { fontFamily: "'Space Grotesk', sans-serif" },
+        },
+        components: {
+          MuiOutlinedInput: {
+            styleOverrides: {
+              root: {
+                borderRadius: 12,
+                backgroundColor:
+                  mode === "dark"
+                    ? "rgba(255,255,255,0.025)"
+                    : "rgba(15,23,42,0.02)",
+              },
+            },
+          },
+        },
+      }),
+    [mode]
+  );
 
-    // Create section references for scrolling
-    const homeRef = useRef(null);
-    const aboutRef = useRef(null);
-    const projectsRef = useRef(null);
-    const experienceRef = useRef(null);
-    const skillsRef = useRef(null);
-    const testimonialRef = useRef(null);
-    const contactRef = useRef(null);
+  const homeRef = useRef(null);
+  const aboutRef = useRef(null);
+  const experienceRef = useRef(null);
+  const projectsRef = useRef(null);
+  const skillsRef = useRef(null);
+  const achievementsRef = useRef(null);
+  const testimonialRef = useRef(null);
+  const contactRef = useRef(null);
 
-    // Function to handle smooth scrolling
-    const scrollToSection = (ref) => {
-        ref.current.scrollIntoView({ behavior: "smooth" });
+  const scrollLockRef = useRef(false);
+  const scrollLockTimerRef = useRef(null);
+
+  const sections = useMemo(
+    () => [
+      { id: "home", label: "Home", ref: homeRef },
+      { id: "about", label: "About", ref: aboutRef },
+      { id: "experience", label: "Experience", ref: experienceRef },
+      { id: "projects", label: "Projects", ref: projectsRef },
+      { id: "skills", label: "Skills", ref: skillsRef },
+      { id: "achievements", label: "Achievements", ref: achievementsRef },
+      { id: "testimonials", label: "Testimonials", ref: testimonialRef },
+      { id: "contact", label: "Contact", ref: contactRef },
+    ],
+    []
+  );
+
+  // Accurate scroll-spy that works reliably for tall sections on both mobile and desktop
+  useEffect(() => {
+    let rafId = null;
+
+    const updateActiveSection = () => {
+      if (scrollLockRef.current) return;
+
+      const docEl = document.documentElement;
+      const nearBottom =
+        window.innerHeight + window.scrollY >= docEl.scrollHeight - 40;
+      if (nearBottom) {
+        setActiveSection(sections[sections.length - 1].id);
+        return;
+      }
+
+      const probeLine = Math.min(window.innerHeight * 0.3, 180);
+      let currentId = sections[0].id;
+
+      for (const s of sections) {
+        const el = s.ref.current;
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeLine) {
+          currentId = s.id;
+        }
+      }
+
+      setActiveSection(currentId);
     };
 
-    return (
-        <ThemeProvider theme={theme}>
-            <CssBaseline />
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        updateActiveSection();
+      });
+    };
 
-            {/* Global Scrollbar Styles */}
-            <GlobalStyles
-                styles={{
-                    "::-webkit-scrollbar": {
-                        width: "10px",
-                    },
-                    "::-webkit-scrollbar-track": {
-                        background: theme.palette.mode === "dark" ? "linear-gradient(135deg, #ff758c, #ff7eb3)" : "linear-gradient(135deg, #6a11cb, #2575fc)",
-                        borderRadius: "10px",
-                    },
-                    "::-webkit-scrollbar-thumb": {
-                        background: "linear-gradient(135deg, #6a11cb, #2575fc)",
-                        borderRadius: "10px",
-                        transition: "all 0.3s ease-in-out",
-                    },
-                    "::-webkit-scrollbar-thumb:hover": {
-                        background: "linear-gradient(135deg, #a18cd1, #fbc2eb)",
-                        cursor: "pointer",
-                    },
-                    "html": {
-                        scrollbarColor: mode === "dark" ?" #6a11cb #ff758c" : " #6a11cb, #2575fc",
-                        scrollbarWidth: "thin",
-                    }
-                }}                                      
-            />
+    const releaseScrollLock = () => {
+      if (scrollLockRef.current) {
+        scrollLockRef.current = false;
+        if (scrollLockTimerRef.current) {
+          clearTimeout(scrollLockTimerRef.current);
+          scrollLockTimerRef.current = null;
+        }
+      }
+    };
 
-            <Navbar scrollToSection={scrollToSection} refs={{ homeRef, aboutRef, projectsRef, experienceRef, skillsRef, testimonialRef, contactRef }} />
-            
-            <Box ref={homeRef} sx={{ scrollMarginTop: { xs: '70px', md: '80px' } }}>
-  <Home />
-</Box>
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("wheel", releaseScrollLock, { passive: true });
+    window.addEventListener("touchstart", releaseScrollLock, { passive: true });
 
-<Box ref={aboutRef} sx={{ scrollMarginTop: { xs: '70px', md: '80px' } }}>
-  <About />
-</Box>
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("wheel", releaseScrollLock);
+      window.removeEventListener("touchstart", releaseScrollLock);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (scrollLockTimerRef.current) clearTimeout(scrollLockTimerRef.current);
+    };
+  }, [sections]);
 
-<Box ref={experienceRef} sx={{ scrollMarginTop: { xs: '15px', md: '15px' } }}>
-  <Experience />
-</Box>
+  const scrollToSection = (ref, sectionId) => {
+    const resolvedId =
+      sectionId || ref?.current?.getAttribute?.("data-section-id");
 
-<Box ref={skillsRef} sx={{ scrollMarginTop: { xs: '15px', md: '15px' } }}>
-  <Skills />
-</Box>
+    if (resolvedId) {
+      setActiveSection(resolvedId);
+      scrollLockRef.current = true;
+      if (scrollLockTimerRef.current) clearTimeout(scrollLockTimerRef.current);
+      scrollLockTimerRef.current = setTimeout(() => {
+        scrollLockRef.current = false;
+        scrollLockTimerRef.current = null;
+      }, 950);
+    }
 
-<Box ref={testimonialRef} sx={{ scrollMarginTop: { xs: '5px', md: '5px' } }}>
-  <Testimonial />
-</Box>
-
-<Box ref={contactRef} sx={{ scrollMarginTop: { xs: '75px', md: '75px' } }}>
-  <Contact />
-</Box>
-
-            <Footer scrollToSection={scrollToSection} refs={{ aboutRef, skillsRef, testimonialRef, contactRef }} />
-
-            {/* Vibrant Theme Toggle Logo */}
-            <img 
-                src={mode === "dark" ? darkLogo : lightLogo} 
-                alt="Toggle Theme" 
-                onClick={() => setMode(mode === "light" ? "dark" : "light")}
-                style={{
-                    position: "fixed",
-                    bottom: "20px",
-                    right: "20px",
-                    width: "50px",
-                    height: "50px",
-                    cursor: "pointer",
-                    borderRadius: "50%",
-                    boxShadow: "0 4px 10px rgba(0,0,0,0.2)",
-                    transition: "transform 0.3s ease",
-                }}
-                onMouseOver={(e) => e.target.style.transform = "scale(1.1)"}
-                onMouseOut={(e) => e.target.style.transform = "scale(1.0)"}
-            />
-        </ThemeProvider>
+    const el = ref?.current;
+    if (!el) return;
+    const navOffset = 72;
+    const targetTop = Math.max(
+      0,
+      el.getBoundingClientRect().top + window.scrollY - navOffset
     );
+    window.scrollTo({ top: targetTop, behavior: "smooth" });
+  };
+
+  const toggleMode = () => {
+    setMode((prev) => (prev === "light" ? "dark" : "light"));
+  };
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+
+        <GlobalStyles
+          styles={{
+            "::-webkit-scrollbar": {
+              width: "8px",
+            },
+            "::-webkit-scrollbar-track": {
+              background: mode === "dark" ? "#07080D" : "#E2E8F0",
+            },
+            "::-webkit-scrollbar-thumb": {
+              background:
+                mode === "dark"
+                  ? "linear-gradient(180deg, #22D3EE, #8B5CF6)"
+                  : "linear-gradient(180deg, #1D4ED8, #6D28D9)",
+              borderRadius: "999px",
+            },
+            html: {
+              scrollbarWidth: "thin",
+              scrollbarColor:
+                mode === "dark" ? "#22D3EE #07080D" : "#1D4ED8 #E2E8F0",
+            },
+          }}
+        />
+
+        {/* Ambient Interactive Canvas Blueprint */}
+        <KineticBackdrop />
+
+        {/* Telemetry Scroll Progress Beam & Waypoint Rail */}
+        <ScrollRail
+          sections={sections}
+          activeSection={activeSection}
+          onSelect={scrollToSection}
+        />
+
+        <Navbar
+          scrollToSection={scrollToSection}
+          sections={sections}
+          activeSection={activeSection}
+          mode={mode}
+          onToggleMode={toggleMode}
+        />
+
+        <Box component="main" sx={{ position: "relative", zIndex: 1 }}>
+          <Box ref={homeRef} data-section-id="home" sx={{ scrollMarginTop: "72px" }}>
+            <Home
+              onExploreProjects={() => scrollToSection(projectsRef)}
+              onContact={() => scrollToSection(contactRef)}
+            />
+          </Box>
+
+          <Box ref={aboutRef} data-section-id="about" sx={{ scrollMarginTop: "72px" }}>
+            <About />
+          </Box>
+
+          <Box
+            ref={experienceRef}
+            data-section-id="experience"
+            sx={{ scrollMarginTop: "72px" }}
+          >
+            <Experience />
+          </Box>
+
+          <Box
+            ref={projectsRef}
+            data-section-id="projects"
+            sx={{ scrollMarginTop: "72px" }}
+          >
+            <Projects />
+          </Box>
+
+          <Box
+            ref={skillsRef}
+            data-section-id="skills"
+            sx={{ scrollMarginTop: "72px" }}
+          >
+            <Skills />
+          </Box>
+
+          <Box
+            ref={achievementsRef}
+            data-section-id="achievements"
+            sx={{ scrollMarginTop: "72px" }}
+          >
+            <Credentials />
+          </Box>
+
+          <Box
+            ref={testimonialRef}
+            data-section-id="testimonials"
+            sx={{ scrollMarginTop: "72px" }}
+          >
+            <Testimonial />
+          </Box>
+
+          <Box
+            ref={contactRef}
+            data-section-id="contact"
+            sx={{ scrollMarginTop: "72px" }}
+          >
+            <Contact />
+          </Box>
+        </Box>
+
+        <Footer scrollToSection={scrollToSection} sections={sections} />
+      </ThemeProvider>
+    </MotionConfig>
+  );
 }
 
 export default App;

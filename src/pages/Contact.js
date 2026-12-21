@@ -9,30 +9,23 @@ import {
   Snackbar,
   SnackbarContent,
   IconButton,
+  Tooltip,
   useTheme,
 } from "@mui/material";
-import { Email, Phone } from "@mui/icons-material";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import InstagramIcon from "@mui/icons-material/Instagram";
+import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
+import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
+import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
+import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+import SendRoundedIcon from "@mui/icons-material/SendRounded";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
-
-const emojiVariants = {
-  hidden: {
-    opacity: 0,
-    scale: 0.8,
-  },
-  visible: {
-    opacity: 1,
-    scale: [1, 1.2, 1],
-    transition: {
-      duration: 1.2,
-      repeat: Infinity,
-      ease: "easeInOut",
-    },
-  },
-};
+import { PERSONAL_INFO } from "../data/resumeData";
+import SectionHeader from "../components/motion/SectionHeader";
+import TiltSpotlightCard from "../components/motion/TiltSpotlightCard";
+import MagneticButton from "../components/motion/MagneticButton";
 
 const initialFormData = {
   name: "",
@@ -50,52 +43,45 @@ const initialErrors = {
 
 const Contact = () => {
   const theme = useTheme();
-  const isDarkMode = theme.palette.mode === "dark";
+  const isDark = theme.palette.mode === "dark";
 
   const [formData, setFormData] = useState(initialFormData);
   const [errors, setErrors] = useState(initialErrors);
-
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  // ----------------------------------------
-  // Handle Input Change
-  // ----------------------------------------
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopied(true);
+      setStatusMessage("Email copied to clipboard!");
+      setOpenSnackbar(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setStatusMessage("Could not copy email automatically.");
+      setOpenSnackbar(true);
+    }
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-
-    // Prevent leading spaces
-    if (value.startsWith(" ")) {
-      return;
-    }
+    if (value.startsWith(" ")) return;
 
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-
-    // Clear field error while typing
     setErrors((prev) => ({
       ...prev,
       [name]: "",
     }));
   };
 
-  // ----------------------------------------
-  // Validate Form
-  // ----------------------------------------
   const validateForm = () => {
     const newErrors = {};
-
-    const name = formData.name;
-    const email = formData.email;
-    const phone = formData.phone;
-    const message = formData.message;
-
-    // ========================================
-    // NAME VALIDATION
-    // ========================================
+    const { name, email, phone, message } = formData;
 
     if (!name) {
       newErrors.name = "Name is required";
@@ -110,10 +96,6 @@ const Contact = () => {
         "Name can contain only letters with single spaces between words";
     }
 
-    // ========================================
-    // EMAIL VALIDATION
-    // ========================================
-
     if (!email) {
       newErrors.email = "Email is required";
     } else if (email !== email.trim()) {
@@ -126,10 +108,6 @@ const Contact = () => {
       newErrors.email = "Please enter a valid email address";
     }
 
-    // ========================================
-    // PHONE VALIDATION
-    // ========================================
-
     if (phone) {
       if (phone !== phone.trim()) {
         newErrors.phone = "Phone cannot start or end with spaces";
@@ -137,10 +115,6 @@ const Contact = () => {
         newErrors.phone = "Please enter a valid phone number";
       }
     }
-
-    // ========================================
-    // MESSAGE VALIDATION
-    // ========================================
 
     if (!message) {
       newErrors.message = "Message is required";
@@ -153,23 +127,14 @@ const Contact = () => {
     }
 
     setErrors(newErrors);
-
     return Object.keys(newErrors).length === 0;
   };
 
-  // ----------------------------------------
-  // Handle Submit
-  // ----------------------------------------
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // Stop if validation fails
-    if (!validateForm()) {
-      return;
-    }
+    if (!validateForm()) return;
 
     setIsSending(true);
-
     const payload = {
       name: formData.name,
       email: formData.email,
@@ -184,15 +149,12 @@ const Contact = () => {
         payload,
         "OfQhbwjUPj07NrXw3"
       );
-
       setStatusMessage("Message sent successfully!");
-
       setFormData(initialFormData);
       setErrors(initialErrors);
       setOpenSnackbar(true);
     } catch (error) {
       console.error("EmailJS Error:", error);
-
       setStatusMessage("Failed to send message. Please try again.");
       setOpenSnackbar(true);
     } finally {
@@ -201,319 +163,356 @@ const Contact = () => {
   };
 
   return (
-    <Container maxWidth="xl" sx={{ my: 8 }}>
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        <Box
-          sx={{
-            maxWidth: "1100px",
-            mx: "auto",
-          }}
-        >
-          {/* =========================================
-              TITLE
-          ========================================= */}
-          <Typography
-            variant="h4"
-            align="center"
-            fontWeight="bold"
-            gutterBottom
-            sx={{
-              color: isDarkMode ? "#ffcc00" : "#1976d2",
-            }}
-          >
-            Contact Us{" "}
-            <motion.span
-              variants={emojiVariants}
-              initial="hidden"
-              animate="visible"
-              style={{
-                display: "inline-block",
-              }}
-            >
-              ✉️
-            </motion.span>
-          </Typography>
+    <Box id="contact" sx={{ py: { xs: 8, md: 11 }, position: "relative" }}>
+      <Container maxWidth="lg">
+        <SectionHeader
+          index="07"
+          eyebrow="Contact"
+          title="Let's Build Something Impactful"
+          subtitle="Have a senior engineering opportunity, product idea, or collaboration in mind? Reach out directly via EmailJS or connect below."
+        />
 
-          <Grid container spacing={4}>
-            {/* =========================================
-                LEFT - CONTACT INFORMATION
-            ========================================= */}
-            <Grid item xs={12} md={5}>
-              <Box
+        <Grid container spacing={3.5} alignItems="stretch">
+          {/* Contact Information */}
+          <Grid item xs={12} md={5}>
+            <motion.div
+              initial={{ opacity: 0, x: -26 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65 }}
+              style={{ height: "100%" }}
+            >
+              <TiltSpotlightCard
+                accent="#22D3EE"
+                intensity={3.5}
                 sx={{
-                  border: `1px solid ${
-                    isDarkMode ? "#444" : "#ccc"
-                  }`,
-                  borderRadius: 3,
-                  p: 3,
-                  backgroundColor: isDarkMode
-                    ? "#1e1e1e"
-                    : "#fafafa",
-                  boxShadow: isDarkMode
-                    ? "0 2px 10px rgba(0,0,0,0.4)"
-                    : "0 2px 12px rgba(0,0,0,0.05)",
-                  height: "100%",
+                  p: { xs: 3, sm: 3.6 },
+                  display: "flex",
+                  flexDirection: "column",
                 }}
               >
                 <Typography
-                  variant="h6"
-                  fontWeight="bold"
-                  gutterBottom
+                  sx={{
+                    fontFamily: "'Space Grotesk', sans-serif",
+                    fontWeight: 700,
+                    fontSize: "1.3rem",
+                    color: isDark ? "#F8FAFC" : "#0F172A",
+                    mb: 1,
+                  }}
                 >
                   Contact Information
                 </Typography>
-
                 <Typography
                   variant="body2"
                   sx={{
+                    color: isDark ? "#94A3B8" : "#475569",
+                    lineHeight: 1.7,
                     mb: 3,
-                    color: isDarkMode ? "#aaa" : "#666",
                   }}
                 >
-                  We'd love to hear from you! Whether you have a
-                  question, want to start a project, or just say
-                  hello—feel free to reach out.
+                  I'd love to hear from you! Whether you're hiring for a Full
+                  Stack / MERN role, starting a new project, or just want to
+                  connect—drop a message and I'll respond promptly.
                 </Typography>
+
+                {/* Email */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 1,
+                    p: 1.6,
+                    mb: 1.8,
+                    borderRadius: "14px",
+                    bgcolor: isDark
+                      ? "rgba(255,255,255,0.04)"
+                      : "#F1F5F9",
+                    border: `1px solid ${
+                      isDark
+                        ? "rgba(148,163,184,0.16)"
+                        : "#CBD5E1"
+                    }`,
+                  }}
+                >
+                  <Box
+                    component="a"
+                    href={`mailto:${PERSONAL_INFO.email}`}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 1.2,
+                      textDecoration: "none",
+                      color: isDark ? "#F1F5F9" : "#0F172A",
+                      fontSize: "0.92rem",
+                      fontWeight: 500,
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    <EmailRoundedIcon
+                      sx={{ color: isDark ? "#22D3EE" : "#1D4ED8", flexShrink: 0 }}
+                    />
+                    <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {PERSONAL_INFO.email}
+                    </Box>
+                  </Box>
+                  <Tooltip title={copied ? "Copied!" : "Copy email"}>
+                    <IconButton
+                      size="small"
+                      aria-label="Copy email"
+                      onClick={handleCopyEmail}
+                      sx={{ color: isDark ? "#22D3EE" : "#1D4ED8" }}
+                    >
+                      {copied ? (
+                        <CheckRoundedIcon fontSize="small" />
+                      ) : (
+                        <ContentCopyRoundedIcon fontSize="small" />
+                      )}
+                    </IconButton>
+                  </Tooltip>
+                </Box>
 
                 {/* Phone */}
                 <Box
-                  display="flex"
-                  alignItems="center"
-                  mb={2}
+                  component="a"
+                  href={PERSONAL_INFO.phoneHref}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1.2,
+                    p: 1.6,
+                    mb: 3,
+                    borderRadius: "14px",
+                    textDecoration: "none",
+                    color: isDark ? "#F1F5F9" : "#0F172A",
+                    fontSize: "0.92rem",
+                    fontWeight: 500,
+                    bgcolor: isDark
+                      ? "rgba(255,255,255,0.04)"
+                      : "#F1F5F9",
+                    border: `1px solid ${
+                      isDark
+                        ? "rgba(148,163,184,0.16)"
+                        : "#CBD5E1"
+                    }`,
+                    "&:hover": {
+                      borderColor: isDark ? "#22D3EE" : "#1D4ED8",
+                    },
+                  }}
                 >
-                  <Phone
-                    sx={{
-                      mr: 1,
-                      color: isDarkMode
-                        ? "#ff4081"
-                        : "#1976d2",
-                    }}
+                  <PhoneRoundedIcon
+                    sx={{ color: isDark ? "#10B981" : "#059669" }}
                   />
-                  +91 7708819449
+                  <span>{PERSONAL_INFO.phone}</span>
                 </Box>
 
-                {/* Email */}
-                <Box display="flex" alignItems="center">
-                  <Email
+                {/* Social Links */}
+                <Box sx={{ mt: "auto" }}>
+                  <Typography
                     sx={{
-                      mr: 1,
-                      color: isDarkMode
-                        ? "#ff4081"
-                        : "#1976d2",
-                    }}
-                  />
-                  1605prabhu@gmail.com
-                </Box>
-
-                {/* Social Media */}
-                <Box mt={4}>
-                  <Typography variant="body2" mb={1}>
-                    Follow us
-                  </Typography>
-
-                  <Box display="flex" gap={2}>
-                    <IconButton
-                      sx={{
-                        color: isDarkMode ? "#fff" : "#333",
-                        "&:hover": {
-                          color: "#3b5998",
-                        },
-                      }}
-                    >
-                      <FacebookIcon />
-                    </IconButton>
-
-                    <IconButton
-                      sx={{
-                        color: isDarkMode ? "#fff" : "#333",
-                        "&:hover": {
-                          color: "#E4405F",
-                        },
-                      }}
-                    >
-                      <InstagramIcon />
-                    </IconButton>
-
-                    <IconButton
-                      sx={{
-                        color: isDarkMode ? "#fff" : "#333",
-                        "&:hover": {
-                          color: "#0e76a8",
-                        },
-                      }}
-                    >
-                      <LinkedInIcon />
-                    </IconButton>
-                  </Box>
-                </Box>
-              </Box>
-            </Grid>
-
-            {/* =========================================
-                RIGHT - CONTACT FORM
-            ========================================= */}
-            <Grid item xs={12} md={7}>
-              <Box
-                sx={{
-                  border: `1px solid ${
-                    isDarkMode ? "#444" : "#ccc"
-                  }`,
-                  borderRadius: 3,
-                  p: 2,
-                  backgroundColor: isDarkMode
-                    ? "#1e1e1e"
-                    : "#fafafa",
-                  boxShadow: isDarkMode
-                    ? "0 2px 10px rgba(0,0,0,0.4)"
-                    : "0 2px 12px rgba(0,0,0,0.05)",
-                  height: "100%",
-                }}
-              >
-                <form onSubmit={handleSubmit} noValidate>
-                  {/* NAME */}
-                  <TextField
-                    fullWidth
-                    label="Name"
-                    name="name"
-                    variant="outlined"
-                    value={formData.name}
-                    onChange={handleChange}
-                    error={Boolean(errors.name)}
-                    helperText={errors.name}
-                    sx={{ mb: 3 }}
-                    required
-                    inputProps={{
-                      maxLength: 50,
-                    }}
-                  />
-
-                  {/* EMAIL */}
-                  <TextField
-                    fullWidth
-                    label="Email"
-                    name="email"
-                    type="email"
-                    variant="outlined"
-                    value={formData.email}
-                    onChange={handleChange}
-                    error={Boolean(errors.email)}
-                    helperText={errors.email}
-                    sx={{ mb: 3 }}
-                    required
-                    inputProps={{
-                      maxLength: 100,
-                    }}
-                  />
-
-                  {/* PHONE */}
-                  <TextField
-                    fullWidth
-                    label="Phone"
-                    name="phone"
-                    type="tel"
-                    variant="outlined"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    error={Boolean(errors.phone)}
-                    helperText={
-                      errors.phone || "Optional"
-                    }
-                    sx={{ mb: 3 }}
-                    inputProps={{
-                      maxLength: 15,
-                    }}
-                  />
-
-                  {/* MESSAGE */}
-                  <TextField
-                    fullWidth
-                    label="Message"
-                    name="message"
-                    variant="outlined"
-                    multiline
-                    rows={4}
-                    value={formData.message}
-                    onChange={handleChange}
-                    error={Boolean(errors.message)}
-                    helperText={
-                      errors.message ||
-                      `${formData.message.length}/500 characters`
-                    }
-                    sx={{ mb: 3 }}
-                    required
-                    inputProps={{
-                      maxLength: 500,
-                    }}
-                  />
-
-                  {/* SUBMIT BUTTON */}
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    fullWidth
-                    disabled={isSending}
-                    sx={{
-                      py: 1.5,
-                      borderRadius: "30px",
-                      fontWeight: "bold",
-                      background: isDarkMode
-                        ? "linear-gradient(45deg, #ff4081, #ffcc00)"
-                        : "linear-gradient(45deg, #1976d2, #21cbf3)",
-                      color: "#fff",
-
-                      "&:hover": {
-                        opacity: 0.9,
-                      },
-
-                      "&.Mui-disabled": {
-                        color: "#fff",
-                        opacity: 0.7,
-                      },
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontSize: "0.72rem",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.08em",
+                      color: isDark ? "#94A3B8" : "#64748B",
+                      mb: 1.2,
                     }}
                   >
-                    {isSending
-                      ? "Sending..."
-                      : "Send Message"}
-                  </Button>
-                </form>
-              </Box>
-            </Grid>
+                    Connect Online
+                  </Typography>
+                  <Box sx={{ display: "flex", gap: 1.2, flexWrap: "wrap" }}>
+                    {[
+                      {
+                        label: "LinkedIn",
+                        href: PERSONAL_INFO.links.linkedin,
+                        icon: <LinkedInIcon fontSize="small" />,
+                      },
+                      {
+                        label: "GitHub",
+                        href: PERSONAL_INFO.links.github,
+                        icon: <GitHubIcon fontSize="small" />,
+                      },
+                      {
+                        label: "Portfolio",
+                        href: PERSONAL_INFO.links.portfolio,
+                        icon: <LanguageRoundedIcon fontSize="small" />,
+                      },
+                    ].map((s) => (
+                      <MagneticButton key={s.label} strength={0.28}>
+                        <Button
+                          size="small"
+                          startIcon={s.icon}
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          sx={{
+                            borderRadius: "10px",
+                            textTransform: "none",
+                            fontWeight: 600,
+                            px: 1.6,
+                            color: isDark ? "#E2E8F0" : "#0F172A",
+                            border: `1px solid ${
+                              isDark
+                                ? "rgba(148,163,184,0.22)"
+                                : "rgba(15,23,42,0.14)"
+                            }`,
+                            "&:hover": {
+                              color: isDark ? "#22D3EE" : "#1D4ED8",
+                              borderColor: isDark ? "#22D3EE" : "#1D4ED8",
+                            },
+                          }}
+                        >
+                          {s.label}
+                        </Button>
+                      </MagneticButton>
+                    ))}
+                  </Box>
+                </Box>
+              </TiltSpotlightCard>
+            </motion.div>
           </Grid>
-        </Box>
-      </motion.div>
 
-      {/* =========================================
-          SNACKBAR
-      ========================================= */}
+          {/* Direct EmailJS Form */}
+          <Grid item xs={12} md={7}>
+            <motion.div
+              initial={{ opacity: 0, x: 26 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65 }}
+              style={{ height: "100%" }}
+            >
+              <TiltSpotlightCard
+                accent="#8B5CF6"
+                intensity={2.5}
+                sx={{ p: { xs: 3, sm: 3.6 } }}
+              >
+                <form onSubmit={handleSubmit} noValidate>
+                  <Grid container spacing={2.2}>
+                    <Grid item xs={12} sm={6}>
+                      <TextField
+                        fullWidth
+                        label="Name"
+                        name="name"
+                        variant="outlined"
+                        value={formData.name}
+                        onChange={handleChange}
+                        error={Boolean(errors.name)}
+                        helperText={errors.name}
+                        required
+                        inputProps={{ maxLength: 50 }}
+                      />
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <TextField
+                        fullWidth
+                        label="Phone"
+                        name="phone"
+                        type="tel"
+                        variant="outlined"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        error={Boolean(errors.phone)}
+                        helperText={errors.phone || "Optional"}
+                        inputProps={{ maxLength: 15 }}
+                      />
+                    </Grid>
+                    <Grid item xs={12}>
+                      <TextField
+                        fullWidth
+                        label="Email"
+                        name="email"
+                        type="email"
+                        variant="outlined"
+                        value={formData.email}
+                        onChange={handleChange}
+                        error={Boolean(errors.email)}
+                        helperText={errors.email}
+                        required
+                        inputProps={{ maxLength: 100 }}
+                      />
+                    </Grid>
+                    <Grid item xs={12}>
+                      <TextField
+                        fullWidth
+                        label="Message"
+                        name="message"
+                        variant="outlined"
+                        multiline
+                        rows={4}
+                        value={formData.message}
+                        onChange={handleChange}
+                        error={Boolean(errors.message)}
+                        helperText={
+                          errors.message ||
+                          `${formData.message.length}/500 characters`
+                        }
+                        required
+                        inputProps={{ maxLength: 500 }}
+                      />
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Button
+                        type="submit"
+                        variant="contained"
+                        fullWidth
+                        disabled={isSending}
+                        endIcon={<SendRoundedIcon />}
+                        sx={{
+                          py: 1.45,
+                          borderRadius: "14px",
+                          fontWeight: 700,
+                          textTransform: "none",
+                          fontSize: "0.98rem",
+                          color: isDark ? "#07080D" : "#FFFFFF",
+                          background: isDark
+                            ? "linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%)"
+                            : "linear-gradient(135deg, #1D4ED8 0%, #6D28D9 100%)",
+                          boxShadow: isDark
+                            ? "0 10px 26px rgba(34,211,238,0.28)"
+                            : "0 10px 24px rgba(29,78,216,0.25)",
+                          "&:hover": {
+                            opacity: 0.94,
+                          },
+                          "&.Mui-disabled": {
+                            color: isDark ? "#07080D" : "#FFFFFF",
+                            opacity: 0.65,
+                          },
+                        }}
+                      >
+                        {isSending ? "Sending Message..." : "Send Message"}
+                      </Button>
+                    </Grid>
+                  </Grid>
+                </form>
+              </TiltSpotlightCard>
+            </motion.div>
+          </Grid>
+        </Grid>
+      </Container>
+
       <Snackbar
         open={openSnackbar}
-        autoHideDuration={3000}
+        autoHideDuration={3200}
         onClose={() => setOpenSnackbar(false)}
-        anchorOrigin={{
-          vertical: "top",
-          horizontal: "right",
-        }}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
       >
         <SnackbarContent
           message={statusMessage}
           sx={{
-            backgroundColor: statusMessage.includes(
-              "successfully"
-            )
-              ? "green"
-              : "#d32f2f",
-            color: "#fff",
-            borderRadius: 2,
-            px: 3,
-            py: 1,
+            backgroundColor:
+              statusMessage.includes("successfully") ||
+              statusMessage.includes("copied")
+                ? "#059669"
+                : "#DC2626",
+            color: "#FFFFFF",
+            borderRadius: "12px",
+            fontWeight: 600,
+            px: 2.5,
           }}
         />
       </Snackbar>
-    </Container>
+    </Box>
   );
 };
 

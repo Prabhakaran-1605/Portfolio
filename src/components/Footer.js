@@ -1,111 +1,198 @@
 import React from "react";
-import { Box, Typography, useTheme, IconButton } from "@mui/material";
-import { Facebook, Instagram, LinkedIn, Twitter } from "@mui/icons-material";
-import { motion } from "framer-motion";
+import {
+  Box,
+  Container,
+  Typography,
+  IconButton,
+  Button,
+  useTheme,
+} from "@mui/material";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
+import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
+import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
+import { PERSONAL_INFO } from "../data/resumeData";
+import MagneticButton from "./motion/MagneticButton";
 
-const emojiVariants = {
-    hidden: { opacity: 0, scale: 0.5, y: -10 },
-    visible: {
-        opacity: 1,
-        scale: 1,
-        y: [0, -5, 0], // Small bounce effect
-        transition: { duration: 0.8, ease: "easeOut", repeat: Infinity, repeatType: "reverse" },
-    },
-};
+const Footer = ({ scrollToSection, sections }) => {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === "dark";
 
-const Footer = ({ scrollToSection, refs }) => {
-    const theme = useTheme();
-    const isDarkMode = theme.palette.mode === "dark";
-
-    return (
+  return (
+    <Box
+      component="footer"
+      sx={{
+        position: "relative",
+        zIndex: 1,
+        mt: 4,
+        pt: 6,
+        pb: 4,
+        borderTop: `1px solid ${
+          isDark ? "rgba(148,163,184,0.16)" : "#E2E8F0"
+        }`,
+        bgcolor: isDark ? "#07080D" : "#FFFFFF",
+      }}
+    >
+      <Container maxWidth="lg">
         <Box
-            sx={{
-                position: "relative",
-                overflow: "hidden",
-                textAlign: "center",
-                py: 6,
-                background: isDarkMode
-                    ? "linear-gradient(135deg, #36013F 0%, #FF1493 100%)"
-                    : "linear-gradient(135deg, #0066FF 0%, #00C6FF 100%)",
-                color: "#fff",
-                mt: 4,
-                boxShadow: "0px -5px 20px rgba(0,0,0,0.3)",
-            }}
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 3,
+            mb: 4,
+          }}
         >
-            {/* Wave SVG for Animated Effect */}
-
-            {/* Footer Branding */}
-            <Typography variant="h4" sx={{ fontWeight: "bold", mb: 1, fontFamily: "Poppins, sans-serif" }}>
-                Prabhakaran Haribaskar
+          <Box sx={{ textAlign: { xs: "center", md: "left" } }}>
+            <Typography
+              sx={{
+                fontFamily: "'Space Grotesk', sans-serif",
+                fontWeight: 700,
+                fontSize: "1.45rem",
+                color: isDark ? "#F8FAFC" : "#0F172A",
+              }}
+            >
+              {PERSONAL_INFO.name}
+              <Box
+                component="span"
+                sx={{ color: isDark ? "#22D3EE" : "#1D4ED8" }}
+              >
+                .
+              </Box>
             </Typography>
-            <Typography variant="h6" sx={{ mb: 2, fontStyle: "italic", opacity: 0.9 }}>
-                "Empowering the Future of Digital Innovation 
-                <motion.span variants={emojiVariants} initial="hidden" animate="visible" style={{ display: "inline-block" }}>
-                        🌟
-                    </motion.span> " 
-            
+            <Typography
+              sx={{
+                fontFamily: "'JetBrains Mono', monospace",
+                fontSize: "0.78rem",
+                color: isDark ? "#94A3B8" : "#64748B",
+                mt: 0.4,
+              }}
+            >
+              {PERSONAL_INFO.roleTitle}
             </Typography>
+          </Box>
 
-            {/* Animated Social Icons with Neon Glow */}
-            <Box sx={{ display: "flex", justifyContent: "center", gap: 2, mb: 3 }}>
-                {[
-                    { icon: <Facebook />, color: "#1877F2" },
-                    { icon: <Instagram />, color: "#E4405F" },
-                    { icon: <LinkedIn />, color: "#0A66C2" },
-                    { icon: <Twitter />, color: "#1DA1F2" },
-                ].map((social, index) => (
-                    <IconButton
-                        key={index}
-                        sx={{
-                            color: "#fff",
-                            transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                            "&:hover": {
-                                transform: "scale(1.2)",
-                                boxShadow: `0px 0px 15px ${social.color}`,
-                            },
-                        }}
-                    >
-                        {social.icon}
-                    </IconButton>
-                ))}
-            </Box>
+          {/* Navigation links */}
+          <Box
+            sx={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: 1.5,
+            }}
+          >
+            {sections.map((item) => (
+              <Button
+                key={item.id}
+                size="small"
+                onClick={() => scrollToSection(item.ref)}
+                sx={{
+                  textTransform: "none",
+                  fontSize: "0.86rem",
+                  fontWeight: 500,
+                  color: isDark ? "#CBD5E1" : "#334155",
+                  "&:hover": { color: isDark ? "#22D3EE" : "#1D4ED8" },
+                }}
+              >
+                {item.label}
+              </Button>
+            ))}
+          </Box>
 
-            {/* Footer Links with Hover Animation */}
-              {/* Footer Links */}
-              <Box sx={{ display: "flex", justifyContent: "center", gap: 4, mb: 3 }}>
-                {[
-                    { text: "About", ref: refs.aboutRef },
-                    { text: "Services", ref: refs.skillsRef }, // Assuming services are skills
-                    { text: "Contact", ref: refs.contactRef }
-                ].map((item, index) => (
-                    <Typography
-                        key={index}
-                        variant="body2"
-                        sx={{
-                            cursor: "pointer",
-                            fontWeight: "500",
-                            transition: "color 0.3s ease, transform 0.3s ease",
-                            "&:hover": {
-                                color: isDarkMode ? "#FFD700" : "#FF4500",
-                                transform: "translateY(-3px) scale(1.1)",
-                                textShadow: `0px 0px 10px ${isDarkMode ? "#FFD700" : "#FF4500"}`,
-                            },
-                        }}
-                        onClick={() => scrollToSection(item.ref)}
-                    >
-                        {item.text}
-                    </Typography>
-                ))}
-            </Box>
-
-            {/* Copyright Section with a Stylish Divider */}
-            <Box sx={{ borderTop: "1px solid rgba(255,255,255,0.3)", py: 2, mt: 2 }}>
-                <Typography variant="body2" sx={{ opacity: 0.8 }}>
-                    © {new Date().getFullYear()} Prabhakaran Haribaskar. All Rights Reserved.
-                </Typography>
-            </Box>
+          {/* Socials + Back to Top */}
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            {[
+              {
+                label: "GitHub",
+                href: PERSONAL_INFO.links.github,
+                icon: <GitHubIcon fontSize="small" />,
+              },
+              {
+                label: "LinkedIn",
+                href: PERSONAL_INFO.links.linkedin,
+                icon: <LinkedInIcon fontSize="small" />,
+              },
+              {
+                label: "Portfolio",
+                href: PERSONAL_INFO.links.portfolio,
+                icon: <LanguageRoundedIcon fontSize="small" />,
+              },
+              {
+                label: "Email",
+                href: `mailto:${PERSONAL_INFO.email}`,
+                icon: <EmailRoundedIcon fontSize="small" />,
+              },
+            ].map((s) => (
+              <MagneticButton key={s.label} strength={0.3}>
+                <IconButton
+                  aria-label={s.label}
+                  href={s.href}
+                  target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={
+                    s.href.startsWith("mailto:")
+                      ? undefined
+                      : "noopener noreferrer"
+                  }
+                  sx={{
+                    color: isDark ? "#CBD5E1" : "#334155",
+                    border: `1px solid ${
+                      isDark
+                        ? "rgba(148,163,184,0.2)"
+                        : "rgba(15,23,42,0.14)"
+                    }`,
+                    "&:hover": {
+                      color: isDark ? "#22D3EE" : "#1D4ED8",
+                      borderColor: isDark ? "#22D3EE" : "#1D4ED8",
+                    },
+                  }}
+                >
+                  {s.icon}
+                </IconButton>
+              </MagneticButton>
+            ))}
+            <MagneticButton strength={0.3}>
+              <IconButton
+                aria-label="Back to top"
+                onClick={() => scrollToSection(sections[0].ref)}
+                sx={{
+                  ml: 0.6,
+                  color: isDark ? "#07080D" : "#FFFFFF",
+                  background: isDark
+                    ? "linear-gradient(135deg, #22D3EE, #8B5CF6)"
+                    : "linear-gradient(135deg, #1D4ED8, #6D28D9)",
+                }}
+              >
+                <ArrowUpwardRoundedIcon fontSize="small" />
+              </IconButton>
+            </MagneticButton>
+          </Box>
         </Box>
-    );
+
+        <Box
+          sx={{
+            pt: 2.5,
+            borderTop: `1px solid ${
+              isDark ? "rgba(148,163,184,0.1)" : "rgba(15,23,42,0.08)"
+            }`,
+            textAlign: "center",
+          }}
+        >
+          <Typography
+            variant="caption"
+            sx={{
+              color: isDark ? "#64748B" : "#64748B",
+              fontFamily: "'JetBrains Mono', monospace",
+            }}
+          >
+            © {new Date().getFullYear()} {PERSONAL_INFO.name} • Crafted with
+            React, Material UI &amp; Framer Motion
+          </Typography>
+        </Box>
+      </Container>
+    </Box>
+  );
 };
 
 export default Footer;

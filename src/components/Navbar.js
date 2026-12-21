@@ -1,135 +1,355 @@
-import React, { useState } from "react";
-import { AppBar, Toolbar, Typography, Button, IconButton, Drawer, List, ListItem, ListItemText, Box } from "@mui/material";
-import MenuIcon from "@mui/icons-material/Menu";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import { useTheme } from "@mui/material/styles";
-import { motion } from "framer-motion"; // Import Framer Motion for smooth animations
+import React, { useState, useEffect } from "react";
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  Button,
+  IconButton,
+  Drawer,
+  List,
+  ListItemButton,
+  ListItemText,
+  Box,
+  useTheme,
+  useMediaQuery,
+} from "@mui/material";
+import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
+import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+import LightModeRoundedIcon from "@mui/icons-material/LightModeRounded";
+import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
+import { motion } from "framer-motion";
+import { PERSONAL_INFO } from "../data/resumeData";
 
-function Navbar({ scrollToSection, refs }) {
-    const [mobileOpen, setMobileOpen] = useState(false);
-    const theme = useTheme();
-    const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+function Navbar({ scrollToSection, sections, activeSection, mode, onToggleMode }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const theme = useTheme();
+  const isDark = theme.palette.mode === "dark";
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-    const handleDrawerToggle = () => {
-        setMobileOpen(!mobileOpen);
-    };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    const handleMenuClick = (ref) => {
-        scrollToSection(ref);
-        setMobileOpen(false); // Close drawer after clicking
-    };
+  const handleNavClick = (item, fromDrawer = false) => {
+    if (fromDrawer) {
+      setMobileOpen(false);
+      // Let MUI Drawer release its body scroll lock before scrolling smoothly
+      window.setTimeout(() => {
+        scrollToSection(item.ref, item.id);
+      }, 90);
+      return;
+    }
+    scrollToSection(item.ref, item.id);
+  };
 
-    const menuItems = [
-        { text: "Home", ref: refs.homeRef },
-        { text: "About", ref: refs.aboutRef },
-        { text: "Experience", ref: refs.experienceRef },
-        { text: "Skills", ref: refs.skillsRef },
-        { text: "Testimonials", ref: refs.testimonialRef},
-        { text: "Contact", ref: refs.contactRef },
-    ];
-
-    return (
-        <>
-            {/* Navbar */}
-            <AppBar
-                position="fixed"
+  return (
+    <>
+      <AppBar
+        position="fixed"
+        elevation={0}
+        sx={{
+          bgcolor: scrolled
+            ? isDark
+              ? "rgba(7, 8, 13, 0.92)"
+              : "rgba(255, 255, 255, 0.96)"
+            : isDark
+            ? "transparent"
+            : "rgba(248, 250, 252, 0.72)",
+          backdropFilter: scrolled ? "blur(12px)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
+          borderBottom: scrolled
+            ? `1px solid ${
+                isDark ? "rgba(148,163,184,0.16)" : "#E2E8F0"
+              }`
+            : "1px solid transparent",
+          boxShadow: scrolled && !isDark ? "0 1px 8px rgba(15,23,42,0.05)" : "none",
+          transition: "all 0.3s ease",
+          px: { xs: 1, md: 3 },
+          py: 0.4,
+        }}
+      >
+        <Toolbar sx={{ maxWidth: 1280, width: "100%", mx: "auto" }}>
+          {/* Brand Monogram */}
+          <Box
+            component={motion.button}
+            type="button"
+            onClick={() => handleNavClick(sections[0])}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+            sx={{
+              all: "unset",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: 1.2,
+            }}
+          >
+            <Box
+              sx={{
+                width: 36,
+                height: 36,
+                borderRadius: "11px",
+                display: "grid",
+                placeItems: "center",
+                fontFamily: "'Space Grotesk', sans-serif",
+                fontWeight: 700,
+                fontSize: "0.95rem",
+                color: isDark ? "#07080D" : "#FFFFFF",
+                background: isDark
+                  ? "linear-gradient(135deg, #22D3EE, #8B5CF6)"
+                  : "linear-gradient(135deg, #1D4ED8, #6D28D9)",
+                boxShadow: isDark
+                  ? "0 0 18px rgba(34,211,238,0.4)"
+                  : "0 6px 16px rgba(29,78,216,0.28)",
+              }}
+            >
+              PH
+            </Box>
+            <Box sx={{ textAlign: "left" }}>
+              <Typography
                 sx={{
-                    background: theme.palette.mode === "dark"
-                        ? "linear-gradient(135deg, #36013F 0%, #FF1493 100%)"
-                        : "linear-gradient(135deg, #0066FF 0%, #00C6FF 100%)",
-                    backdropFilter: "blur(10px)", // Blurred glass effect
-                    boxShadow: "0 4px 15px rgba(0,0,0,0.1)",
-                    px: 2
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontWeight: 700,
+                  fontSize: "0.98rem",
+                  lineHeight: 1.1,
+                  color: isDark ? "#F8FAFC" : "#0F172A",
                 }}
-            >
-                <Toolbar>
-                    {/* 🚀 Portfolio - Left-Aligned */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5 }}
-                    >
-                        <Typography
-                            variant="h6"
-                            sx={{
-                                fontWeight: "bold",
-                                color: theme.palette.mode === "dark" ? "#ffcc00" : "#000",
-                            }}
-                        >
-                            🚀 Portfolio
-                        </Typography>
-                    </motion.div>
+              >
+                {PERSONAL_INFO.firstName}
+                <Box
+                  component="span"
+                  sx={{ color: isDark ? "#22D3EE" : "#1D4ED8" }}
+                >
+                  .
+                </Box>
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: "0.66rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.08em",
+                  color: isDark ? "#94A3B8" : "#475569",
+                  display: { xs: "none", sm: "block" },
+                }}
+              >
+                FULL STACK MERN
+              </Typography>
+            </Box>
+          </Box>
 
-                    {/* 🔥 Space Between Portfolio & Buttons */}
-                    <Box sx={{ flexGrow: 1 }}></Box>
+          <Box sx={{ flexGrow: 1 }} />
 
-                    {/* Buttons - Right-Aligned */}
-                    {!isMobile ? (
-                        <Box sx={{ display: "flex", gap: 2 }}>
-                        {menuItems.map((item, index) => (
-                            <motion.div
-                                key={index}
-                                whileHover={{ scale: 1.1 }}
-                                transition={{ type: "spring", stiffness: 200 }}
-                            >
-                                <Button
-                                    color="inherit"
-                                    sx={{
-                                        fontWeight: "bold",
-                                        color: theme.palette.mode === "dark" ? "#fff" : "#000",
-                                        '&:hover': { color: "#f8930a" } // Add hover color to the Button
-                                    }}
-                                    onClick={() => handleMenuClick(item.ref)}
-                                >
-                                    {item.text}
-                                </Button>
-                            </motion.div>
-                        ))}
-                    </Box>
-                    ) : (
-                        // Mobile View - Animated Hamburger Menu
-                        <IconButton color="black" edge="end" onClick={handleDrawerToggle}>
-                            <motion.div
-                                whileHover={{ rotate: 90 }}
-                                transition={{ duration: 0.3 }}
-                            >
-                                <MenuIcon />
-                            </motion.div>
-                        </IconButton>
+          {/* Desktop Navigation Pills */}
+          {!isMobile ? (
+            <Box sx={{ display: "flex", alignItems: "center", gap: 0.4 }}>
+              {sections.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <Box key={item.id} sx={{ position: "relative" }}>
+                    {isActive && (
+                      <motion.div
+                        layoutId="navActivePill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          borderRadius: 999,
+                          background: isDark
+                            ? "rgba(34,211,238,0.14)"
+                            : "rgba(29,78,216,0.1)",
+                          border: `1px solid ${
+                            isDark
+                              ? "rgba(34,211,238,0.35)"
+                              : "rgba(29,78,216,0.22)"
+                          }`,
+                        }}
+                      />
                     )}
-                </Toolbar>
-            </AppBar>
+                    <Button
+                      onClick={() => handleNavClick(item)}
+                      sx={{
+                        position: "relative",
+                        zIndex: 1,
+                        borderRadius: "999px",
+                        px: 1.6,
+                        py: 0.7,
+                        textTransform: "none",
+                        fontSize: "0.86rem",
+                        fontWeight: isActive ? 700 : 500,
+                        color: isActive
+                          ? isDark
+                            ? "#22D3EE"
+                            : "#1D4ED8"
+                          : isDark
+                          ? "#CBD5E1"
+                          : "#334155",
+                        "&:hover": {
+                          bgcolor: "transparent",
+                          color: isDark ? "#22D3EE" : "#1D4ED8",
+                        },
+                      }}
+                    >
+                      {item.label}
+                    </Button>
+                  </Box>
+                );
+              })}
 
-            {/* Mobile Drawer - Modern Animated Sidebar */}
-            <Drawer
-                anchor="right"
-                open={mobileOpen}
-                onClose={handleDrawerToggle}
-                PaperProps={{
-                    sx: {
-                        background: "rgba(255, 191, 0, 0.2)", // Glass effect
-                        backdropFilter: "blur(10px)", // Blurred effect
-                        color: theme.palette.mode === "dark" ? "#fff" : "#000",
-                    }
+              <IconButton
+                aria-label="Toggle color theme"
+                onClick={onToggleMode}
+                sx={{
+                  ml: 1,
+                  width: 38,
+                  height: 38,
+                  borderRadius: "12px",
+                  border: `1px solid ${
+                    isDark ? "rgba(148,163,184,0.22)" : "rgba(15,23,42,0.12)"
+                  }`,
+                  color: isDark ? "#F5B041" : "#1D4ED8",
+                  bgcolor: isDark
+                    ? "rgba(255,255,255,0.04)"
+                    : "rgba(255,255,255,0.8)",
+                  transition: "transform 0.35s ease",
+                  "&:hover": { transform: "rotate(20deg) scale(1.06)" },
                 }}
-            >
-                <List sx={{ width: 250 }}>
-                    {menuItems.map((item, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, x: 50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.4, delay: index * 0.1 }}
-                        >
-                            <ListItem button onClick={() => handleMenuClick(item.ref)}>
-                                <ListItemText primary={item.text} />
-                            </ListItem>
-                        </motion.div>
-                    ))}
-                </List>
-            </Drawer>
-        </>
-    );
+              >
+                {mode === "dark" ? (
+                  <LightModeRoundedIcon fontSize="small" />
+                ) : (
+                  <DarkModeRoundedIcon fontSize="small" />
+                )}
+              </IconButton>
+            </Box>
+          ) : (
+            <Box sx={{ display: "flex", alignItems: "center", gap: 0.8 }}>
+              <IconButton
+                aria-label="Toggle color theme"
+                onClick={onToggleMode}
+                sx={{
+                  color: isDark ? "#F5B041" : "#1D4ED8",
+                  border: `1px solid ${
+                    isDark ? "rgba(148,163,184,0.22)" : "rgba(15,23,42,0.12)"
+                  }`,
+                }}
+              >
+                {mode === "dark" ? (
+                  <LightModeRoundedIcon fontSize="small" />
+                ) : (
+                  <DarkModeRoundedIcon fontSize="small" />
+                )}
+              </IconButton>
+              <IconButton
+                aria-label="Open menu"
+                onClick={() => setMobileOpen(true)}
+                sx={{ color: isDark ? "#F8FAFC" : "#0F172A" }}
+              >
+                <MenuRoundedIcon />
+              </IconButton>
+            </Box>
+          )}
+        </Toolbar>
+      </AppBar>
+
+      {/* Mobile Drawer */}
+      <Drawer
+        anchor="right"
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        PaperProps={{
+          sx: {
+            width: 270,
+            bgcolor: isDark ? "rgba(9, 12, 20, 0.96)" : "rgba(255,255,255,0.96)",
+            backdropFilter: "blur(20px)",
+            borderLeft: `1px solid ${
+              isDark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.1)"
+            }`,
+            p: 2,
+          },
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            mb: 2,
+          }}
+        >
+          <Typography
+            sx={{
+              fontFamily: "'Space Grotesk', sans-serif",
+              fontWeight: 700,
+              color: isDark ? "#22D3EE" : "#1D4ED8",
+            }}
+          >
+            Navigation
+          </Typography>
+          <IconButton
+            onClick={() => setMobileOpen(false)}
+            sx={{ color: isDark ? "#F8FAFC" : "#0F172A" }}
+          >
+            <CloseRoundedIcon />
+          </IconButton>
+        </Box>
+        <List>
+          {sections.map((item, idx) => {
+            const isActive = activeSection === item.id;
+            return (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: idx * 0.05 }}
+              >
+                <ListItemButton
+                  onClick={() => handleNavClick(item, true)}
+                  sx={{
+                    borderRadius: "12px",
+                    mb: 0.6,
+                    position: "relative",
+                    borderLeft: isActive
+                      ? `3px solid ${isDark ? "#22D3EE" : "#1D4ED8"}`
+                      : "3px solid transparent",
+                    bgcolor: isActive
+                      ? isDark
+                        ? "rgba(34,211,238,0.12)"
+                        : "rgba(29,78,216,0.08)"
+                      : "transparent",
+                    color: isActive
+                      ? isDark
+                        ? "#22D3EE"
+                        : "#1D4ED8"
+                      : isDark
+                      ? "#E2E8F0"
+                      : "#0F172A",
+                    transition: "all 0.2s ease",
+                  }}
+                >
+                  <ListItemText
+                    primary={item.label}
+                    primaryTypographyProps={{
+                      fontWeight: isActive ? 700 : 500,
+                      fontFamily: "'Space Grotesk', sans-serif",
+                    }}
+                  />
+                </ListItemButton>
+              </motion.div>
+            );
+          })}
+        </List>
+      </Drawer>
+    </>
+  );
 }
 
 export default Navbar;

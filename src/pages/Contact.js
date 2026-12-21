@@ -496,6 +496,10 @@ const Contact = () => {
         autoHideDuration={3200}
         onClose={() => setOpenSnackbar(false)}
         anchorOrigin={{ vertical: "top", horizontal: "right" }}
+        sx={{
+          zIndex: 1500,
+          mt: { xs: 7, sm: 8 },
+        }}
       >
         <SnackbarContent
           message={statusMessage}

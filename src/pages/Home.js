@@ -234,17 +234,13 @@ function Home({ onExploreProjects, onContact }) {
                         textTransform: "none",
                         fontWeight: 700,
                         fontSize: "0.95rem",
-                        color: isDark ? "#07080D" : "#FFFFFF",
-                        background: isDark
-                          ? "linear-gradient(135deg, #22D3EE 0%, #38BDF8 100%)"
-                          : "linear-gradient(135deg, #1D4ED8 0%, #6D28D9 100%)",
+                        color: isDark ? "#111827" : "#FFFFFF",
+                        bgcolor: isDark ? "#D97706" : "#9A3412",
                         boxShadow: isDark
-                          ? "0 10px 28px rgba(34,211,238,0.32)"
-                          : "0 10px 24px rgba(29,78,216,0.28)",
+                          ? "0 8px 20px rgba(217,119,6,0.22)"
+                          : "0 8px 18px rgba(154,52,18,0.2)",
                         "&:hover": {
-                          background: isDark
-                            ? "linear-gradient(135deg, #67E8F9 0%, #22D3EE 100%)"
-                            : "linear-gradient(135deg, #1E40AF 0%, #5B21B6 100%)",
+                          bgcolor: isDark ? "#F59E0B" : "#7C2D12",
                         },
                       }}
                     >
@@ -340,7 +336,7 @@ function Home({ onExploreProjects, onContact }) {
                     display: "grid",
                     gridTemplateColumns: {
                       xs: "repeat(2, 1fr)",
-                      sm: "repeat(4, 1fr)",
+                      sm: "repeat(3, 1fr)",
                     },
                     gap: 1.5,
                     p: 2,

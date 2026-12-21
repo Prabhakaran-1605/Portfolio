@@ -5,7 +5,6 @@ export const PERSONAL_INFO = {
   roleTitle: "Full Stack Developer | MERN Stack Developer",
   roles: [
     "Full Stack Developer",
-    "MERN Stack Developer",
     "React & Next.js Engineer",
     "AI-Augmented Builder",
   ],
@@ -23,10 +22,9 @@ export const PERSONAL_INFO = {
   summary:
     "Full Stack MERN Developer with 4 years of experience designing, developing, and deploying scalable web applications using React.js, Next.js, Node.js, Express.js, MongoDB, and TypeScript. Experienced in building responsive user interfaces, developing REST APIs, integrating frontend and backend systems, and delivering high-quality applications in Agile environments. Skilled in Redux Toolkit, Tailwind CSS, Material UI, React Testing Library, and modern JavaScript development. Familiar with AI-powered development tools and AI agents using Claude and Cursor to enhance development productivity, streamline workflows, and accelerate code generation and problem-solving. Strong focus on clean architecture, performance optimization, reusable component design, and maintainable code.",
   quickStats: [
-    { value: 4, suffix: "+", label: "Years Experience" },
-    { value: 8, suffix: "+", label: "Features Early" },
-    { value: 10, suffix: "+", label: "Blockers Resolved" },
-    { value: 100, suffix: "", label: "Lighthouse SEO" },
+    { value: 4, suffix: "", label: "Years Experience" },
+    { value: 8, suffix: "", label: "Features Early" },
+    { value: 10, suffix: "", label: "Blockers Resolved" },
   ],
   coreHighlights: [
     "4 years architecting scalable MERN & Next.js web applications across B2B, B2C, and enterprise FinOps",
@@ -264,7 +262,7 @@ export const ORBIT_LAYERS = [
   },
   {
     id: "data",
-    label: "Data",
+    label: "Database",
     color: "#F59E0B",
     tagline: "Storage & Low-Latency Cache",
     items: ["MongoDB", "PostgreSQL", "Redis", "SQL", "Schema Design"],

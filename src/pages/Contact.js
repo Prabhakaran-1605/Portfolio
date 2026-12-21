@@ -464,18 +464,16 @@ const Contact = () => {
                           fontWeight: 700,
                           textTransform: "none",
                           fontSize: "0.98rem",
-                          color: isDark ? "#07080D" : "#FFFFFF",
-                          background: isDark
-                            ? "linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%)"
-                            : "linear-gradient(135deg, #1D4ED8 0%, #6D28D9 100%)",
+                          color: isDark ? "#111827" : "#FFFFFF",
+                          bgcolor: isDark ? "#D97706" : "#9A3412",
                           boxShadow: isDark
-                            ? "0 10px 26px rgba(34,211,238,0.28)"
-                            : "0 10px 24px rgba(29,78,216,0.25)",
+                            ? "0 8px 20px rgba(217,119,6,0.22)"
+                            : "0 8px 18px rgba(154,52,18,0.2)",
                           "&:hover": {
-                            opacity: 0.94,
+                            bgcolor: isDark ? "#F59E0B" : "#7C2D12",
                           },
                           "&.Mui-disabled": {
-                            color: isDark ? "#07080D" : "#FFFFFF",
+                            color: isDark ? "#111827" : "#FFFFFF",
                             opacity: 0.65,
                           },
                         }}

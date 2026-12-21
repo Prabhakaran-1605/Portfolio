@@ -10,7 +10,6 @@ import {
   useTheme,
 } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
-import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
@@ -385,27 +384,6 @@ function Projects() {
 
                           {project.links && (
                             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5 }}>
-                              <Button
-                                size="small"
-                                variant="contained"
-                                endIcon={<OpenInNewRoundedIcon fontSize="small" />}
-                                href={project.links.live}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                sx={{
-                                  borderRadius: "10px",
-                                  textTransform: "none",
-                                  fontWeight: 700,
-                                  px: 2.2,
-                                  py: 0.85,
-                                  color: isDark ? "#07080D" : "#FFFFFF",
-                                  background: isDark
-                                    ? "linear-gradient(135deg, #22D3EE, #8B5CF6)"
-                                    : "linear-gradient(135deg, #0E7490, #6D28D9)",
-                                }}
-                              >
-                                Live Site
-                              </Button>
                               <Button
                                 size="small"
                                 variant="outlined"

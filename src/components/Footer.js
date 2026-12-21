@@ -158,10 +158,11 @@ const Footer = ({ scrollToSection, sections }) => {
                 onClick={() => scrollToSection(sections[0].ref)}
                 sx={{
                   ml: 0.6,
-                  color: isDark ? "#07080D" : "#FFFFFF",
-                  background: isDark
-                    ? "linear-gradient(135deg, #22D3EE, #8B5CF6)"
-                    : "linear-gradient(135deg, #1D4ED8, #6D28D9)",
+                  color: isDark ? "#111827" : "#FFFFFF",
+                  bgcolor: isDark ? "#D97706" : "#9A3412",
+                  "&:hover": {
+                    bgcolor: isDark ? "#F59E0B" : "#7C2D12",
+                  },
                 }}
               >
                 <ArrowUpwardRoundedIcon fontSize="small" />

@@ -98,13 +98,11 @@ function Navbar({ scrollToSection, sections, activeSection, mode, onToggleMode }
                 fontFamily: "'Space Grotesk', sans-serif",
                 fontWeight: 700,
                 fontSize: "0.95rem",
-                color: isDark ? "#07080D" : "#FFFFFF",
-                background: isDark
-                  ? "linear-gradient(135deg, #22D3EE, #8B5CF6)"
-                  : "linear-gradient(135deg, #1D4ED8, #6D28D9)",
+                color: isDark ? "#111827" : "#FFFFFF",
+                bgcolor: isDark ? "#D97706" : "#9A3412",
                 boxShadow: isDark
-                  ? "0 0 18px rgba(34,211,238,0.4)"
-                  : "0 6px 16px rgba(29,78,216,0.28)",
+                  ? "0 6px 14px rgba(217,119,6,0.2)"
+                  : "0 6px 14px rgba(154,52,18,0.18)",
               }}
             >
               PH

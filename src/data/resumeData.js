@@ -444,6 +444,32 @@ export const PROJECTS = [
     },
   },
   {
+    id: "weather-agent",
+    category: "Personal",
+    title: "Local Weather Agent",
+    subtitle: "Local Weather Forecast and Chat Application",
+    accent: "#14B8A6",
+    description:
+      "A responsive React and Express weather application using Open-Meteo data for location search, current conditions, a 7-day forecast, and chat-style weather questions.",
+    bullets: [
+      "Provides location autocomplete, current weather, and a 7-day forecast.",
+      "Includes a weekday-aware rule-based weather chat agent for rain, temperature, clothing, and outdoor plans.",
+      "Supports optional MongoDB chat-history storage and runs without a weather API key.",
+    ],
+    stack: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "Open-Meteo",
+      "MongoDB",
+    ],
+    image: "/weather-agent-screenshot.png",
+    links: {
+      github: "https://github.com/Prabhakaran-1605/Weather-Agent",
+    },
+  },
+  {
     id: "portfolio",
     category: "Personal",
     title: "Personal Portfolio Website",

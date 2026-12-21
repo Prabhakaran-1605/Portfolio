@@ -416,6 +416,34 @@ export const PROJECTS = [
     },
   },
   {
+    id: "talent-lens",
+    category: "Personal",
+    title: "Talent Lens",
+    subtitle: "Local Resume and Role Matching",
+    accent: "#6366F1",
+    description:
+      "A private, local MERN application for resume and job-description analysis. Talent Lens compares detected skills and document similarity, calculates a fit score, and provides practical resume improvement guidance.",
+    bullets: [
+      "Analyzes PDF/TXT resumes against target roles using local Ollama embeddings and semantic judgment.",
+      "Shows matched and missing skills, fit scores, and actionable resume recommendations.",
+      "Keeps application data and AI processing local with MongoDB and Ollama.",
+    ],
+    stack: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Ollama",
+      "Multer",
+      "pdf-parse",
+    ],
+    image: "/talent-lens-screenshot.png",
+    links: {
+      github: "https://github.com/Prabhakaran-1605/AI-Resume-Matcher",
+    },
+  },
+  {
     id: "portfolio",
     category: "Personal",
     title: "Personal Portfolio Website",

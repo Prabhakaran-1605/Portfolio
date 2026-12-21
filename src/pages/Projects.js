@@ -16,90 +16,9 @@ import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import { PROJECTS } from "../data/resumeData";
 import SectionHeader from "../components/motion/SectionHeader";
 import TiltSpotlightCard from "../components/motion/TiltSpotlightCard";
-import CountUpNumber from "../components/motion/CountUpNumber";
 import { getAccent } from "../theme/accent";
 
 const FILTERS = ["All", "Personal", "Work Platforms"];
-
-/**
- * Animated SVG Lighthouse Score Radial Gauge
- */
-function RadialGauge({ label, value, color }) {
-  const theme = useTheme();
-  const isDark = theme.palette.mode === "dark";
-  const gColor = getAccent(color, isDark);
-  const radius = 29;
-  const circumference = 2 * Math.PI * radius;
-  const targetOffset = circumference * (1 - value / 100);
-
-  return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: 0.7,
-      }}
-    >
-      <Box sx={{ position: "relative", width: 72, height: 72 }}>
-        <svg width="72" height="72" viewBox="0 0 72 72">
-          <circle
-            cx="36"
-            cy="36"
-            r={radius}
-            fill="none"
-            stroke={isDark ? "rgba(148,163,184,0.2)" : "#CBD5E1"}
-            strokeWidth="5.5"
-          />
-          <motion.circle
-            cx="36"
-            cy="36"
-            r={radius}
-            fill="none"
-            stroke={gColor}
-            strokeWidth="5.5"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            initial={{ strokeDashoffset: circumference }}
-            whileInView={{ strokeDashoffset: targetOffset }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            transform="rotate(-90 36 36)"
-            style={{
-              filter: isDark ? `drop-shadow(0 0 6px ${gColor}88)` : "none",
-            }}
-          />
-        </svg>
-        <Box
-          sx={{
-            position: "absolute",
-            inset: 0,
-            display: "grid",
-            placeItems: "center",
-            fontFamily: "'JetBrains Mono', monospace",
-            fontWeight: 700,
-            fontSize: "0.98rem",
-            color: isDark ? "#F8FAFC" : "#0F172A",
-          }}
-        >
-          <CountUpNumber value={value} duration={1.1} />
-        </Box>
-      </Box>
-      <Typography
-        sx={{
-          fontSize: "0.74rem",
-          fontWeight: 600,
-          fontFamily: "'JetBrains Mono', monospace",
-          color: isDark ? "#CBD5E1" : "#334155",
-          textAlign: "center",
-          lineHeight: 1.25,
-        }}
-      >
-        {label}
-      </Typography>
-    </Box>
-  );
-}
 
 function Projects() {
   const theme = useTheme();
@@ -116,7 +35,7 @@ function Projects() {
           index="03"
           eyebrow="Featured Projects"
           title="Production Platforms & Live Builds"
-          subtitle="Highlighting measurable Lighthouse scores, serverless contact automation, and full-stack platforms delivered in production."
+          subtitle="Highlighting serverless contact automation and full-stack platforms delivered in production."
         />
 
         {/* Shared-element Filter Tabs */}
@@ -195,14 +114,13 @@ function Projects() {
         <Grid container spacing={3}>
           <AnimatePresence mode="popLayout">
             {visibleProjects.map((project, idx) => {
-              const isPortfolio = Boolean(project.metrics);
               const pColor = getAccent(project.accent, isDark);
 
               return (
                 <Grid
                   item
                   xs={12}
-                  md={isPortfolio && filter === "All" ? 12 : 6}
+                  md={6}
                   key={project.id}
                 >
                   <motion.div
@@ -225,14 +143,50 @@ function Projects() {
                       <Grid
                         container
                         spacing={3}
-                        alignItems="center"
+                        alignItems="flex-start"
                         sx={{ flexGrow: 1 }}
                       >
                         <Grid
                           item
                           xs={12}
-                          md={isPortfolio && filter === "All" ? 7 : 12}
+                          md={12}
                         >
+                          {project.image && (
+                            <Box
+                              sx={{
+                                width: "100%",
+                                height: {
+                                  xs: "190px",
+                                  sm: "230px",
+                                  md: "250px",
+                                  lg: "280px",
+                                },
+                                mb: 2.2,
+                                overflow: "hidden",
+                                borderRadius: "14px",
+                                border: `1px solid ${
+                                  isDark
+                                    ? "rgba(148,163,184,0.22)"
+                                    : "rgba(148,163,184,0.42)"
+                                }`,
+                                bgcolor: isDark ? "#090D16" : "#F8FAFC",
+                              }}
+                            >
+                              <Box
+                                component="img"
+                                src={project.image}
+                                alt={`${project.title} screenshot`}
+                                loading="lazy"
+                                sx={{
+                                  width: "100%",
+                                  height: "100%",
+                                  display: "block",
+                                  objectFit: "cover",
+                                  objectPosition: "top",
+                                }}
+                              />
+                            </Box>
+                          )}
                           <Box
                             sx={{
                               display: "flex",
@@ -409,53 +363,6 @@ function Projects() {
                           )}
                         </Grid>
 
-                        {/* Lighthouse Radial Gauges Panel */}
-                        {isPortfolio && (
-                          <Grid item xs={12} md={filter === "All" ? 5 : 12}>
-                            <Box
-                              sx={{
-                                p: { xs: 2.2, sm: 2.8 },
-                                borderRadius: "16px",
-                                bgcolor: isDark ? "#090D16" : "#F8FAFC",
-                                border: `1px solid ${
-                                  isDark ? "rgba(34,211,238,0.22)" : "#CBD5E1"
-                                }`,
-                              }}
-                            >
-                              <Typography
-                                sx={{
-                                  fontFamily: "'JetBrains Mono', monospace",
-                                  fontSize: "0.75rem",
-                                  fontWeight: 700,
-                                  textTransform: "uppercase",
-                                  letterSpacing: "0.08em",
-                                  color: isDark ? "#22D3EE" : "#0E7490",
-                                  textAlign: "center",
-                                  mb: 2.2,
-                                }}
-                              >
-                                Lighthouse Audit Scores
-                              </Typography>
-                              <Box
-                                sx={{
-                                  display: "grid",
-                                  gridTemplateColumns: "repeat(2, 1fr)",
-                                  gap: 2.4,
-                                  justifyItems: "center",
-                                }}
-                              >
-                                {project.metrics.map((m) => (
-                                  <RadialGauge
-                                    key={m.label}
-                                    label={m.label}
-                                    value={m.value}
-                                    color={m.color}
-                                  />
-                                ))}
-                              </Box>
-                            </Box>
-                          </Grid>
-                        )}
                       </Grid>
                     </TiltSpotlightCard>
                   </motion.div>

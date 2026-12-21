@@ -387,26 +387,49 @@ export const EDUCATION = [
 
 export const PROJECTS = [
   {
+    id: "local-study-assistant",
+    category: "Personal",
+    title: "Local Study Assistant Agent",
+    subtitle: "Full-Stack MERN Study Application with Local Ollama AI",
+    accent: "#8B5CF6",
+    description:
+      "A full-stack MERN study application that runs AI features locally through Ollama. It supports PDF and TXT study material, MongoDB-backed documents and chat history, and document-aware learning tools.",
+    bullets: [
+      "Uploads PDF/TXT documents, extracts PDF text, and stores documents and chat history in MongoDB.",
+      "Uses local Ollama/Llama responses for document-aware chat, summaries, flashcards, and quizzes.",
+      "Includes document management and a responsive React interface for desktop, tablet, and mobile.",
+    ],
+    stack: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Ollama",
+      "Llama",
+      "pdf-parse",
+    ],
+    image: "/study-assistant-screenshot.png",
+    links: {
+      github:
+        "https://github.com/Prabhakaran-1605/Local-Study-Assistant-Agent",
+    },
+  },
+  {
     id: "portfolio",
     category: "Personal",
     title: "Personal Portfolio Website",
     subtitle: "Mobile-First Interactive Developer Showcase",
     accent: "#22D3EE",
     description:
-      "Built and deployed a mobile-first personal portfolio achieving strong Lighthouse scores across all categories. Integrated EmailJS for serverless direct contact without a backend, reducing response time by 40%.",
+      "Built and deployed a mobile-first personal portfolio with responsive themes and motion choreography. Integrated EmailJS for serverless direct contact without a backend, reducing response time by 40%.",
     bullets: [
-      "Achieved Lighthouse scores of 83 (Performance), 89 (Accessibility), 100 (Best Practices), and 100 (SEO).",
       "Integrated EmailJS for direct contact without a backend, reducing response time by 40%.",
       "Engineered responsive dark/light themes, smooth motion choreography, and accessible navigation.",
     ],
-    metrics: [
-      { label: "Performance", value: 83, color: "#F59E0B" },
-      { label: "Accessibility", value: 89, color: "#38BDF8" },
-      { label: "Best Practices", value: 100, color: "#10B981" },
-      { label: "SEO", value: 100, color: "#22D3EE" },
-    ],
     impactStat: { value: "40%", label: "Faster contact response time" },
     stack: ["React", "Material UI", "Framer Motion", "EmailJS"],
+    image: "/portfolio-screenshot.png",
     links: {
       live: "https://portfolio-three-navy-36.vercel.app/",
       github: "https://github.com/Prabhakaran-1605/Portfolio",

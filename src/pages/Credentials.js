@@ -188,7 +188,7 @@ function Credentials() {
 
         {/* Certifications */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, mb: 3 }}>
-          <VerifiedRoundedIcon sx={{ color: isDark ? "#22D3EE" : "#0E7490" }} />
+          <VerifiedRoundedIcon sx={{ color: isDark ? "#FF7A59" : "#C2410C" }} />
           <Typography
             sx={{
               fontFamily: "'Space Grotesk', sans-serif",

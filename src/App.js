@@ -36,14 +36,14 @@ function App() {
           mode,
           ...(mode === "dark"
             ? {
-                primary: { main: "#22D3EE" },
-                secondary: { main: "#8B5CF6" },
-                background: { default: "#07080D", paper: "#0F131E" },
+                primary: { main: "#FF7A59" },
+                secondary: { main: "#FBBF24" },
+                background: { default: "#120D18", paper: "#21141F" },
                 text: { primary: "#F8FAFC", secondary: "#94A3B8" },
               }
             : {
-                primary: { main: "#0E7490" },
-                secondary: { main: "#6D28D9" },
+                primary: { main: "#C2410C" },
+                secondary: { main: "#BE185D" },
                 background: { default: "#F8FAFC", paper: "#FFFFFF" },
                 text: { primary: "#0F172A", secondary: "#334155" },
               }),
@@ -178,7 +178,7 @@ function App() {
 
     const el = ref?.current;
     if (!el) return;
-    const navOffset = 72;
+    const navOffset = resolvedId === "home" ? 72 : 25;
     const targetTop = Math.max(
       0,
       el.getBoundingClientRect().top + window.scrollY - navOffset
@@ -201,19 +201,19 @@ function App() {
               width: "8px",
             },
             "::-webkit-scrollbar-track": {
-              background: mode === "dark" ? "#07080D" : "#E2E8F0",
+              background: mode === "dark" ? "#120D18" : "#E2E8F0",
             },
             "::-webkit-scrollbar-thumb": {
               background:
                 mode === "dark"
-                  ? "linear-gradient(180deg, #22D3EE, #8B5CF6)"
-                  : "linear-gradient(180deg, #1D4ED8, #6D28D9)",
+                  ? "linear-gradient(180deg, #FF7A59, #FBBF24)"
+                  : "linear-gradient(180deg, #C2410C, #BE185D)",
               borderRadius: "999px",
             },
             html: {
               scrollbarWidth: "thin",
               scrollbarColor:
-                mode === "dark" ? "#22D3EE #07080D" : "#1D4ED8 #E2E8F0",
+                mode === "dark" ? "#FF7A59 #120D18" : "#C2410C #E2E8F0",
             },
           }}
         />
@@ -244,14 +244,14 @@ function App() {
             />
           </Box>
 
-          <Box ref={aboutRef} data-section-id="about" sx={{ scrollMarginTop: "72px" }}>
+          <Box ref={aboutRef} data-section-id="about" sx={{ scrollMarginTop: "25px" }}>
             <About />
           </Box>
 
           <Box
             ref={experienceRef}
             data-section-id="experience"
-            sx={{ scrollMarginTop: "72px" }}
+            sx={{ scrollMarginTop: "25px" }}
           >
             <Experience />
           </Box>
@@ -259,7 +259,7 @@ function App() {
           <Box
             ref={projectsRef}
             data-section-id="projects"
-            sx={{ scrollMarginTop: "72px" }}
+            sx={{ scrollMarginTop: "25px" }}
           >
             <Projects />
           </Box>
@@ -267,7 +267,7 @@ function App() {
           <Box
             ref={skillsRef}
             data-section-id="skills"
-            sx={{ scrollMarginTop: "72px" }}
+            sx={{ scrollMarginTop: "25px" }}
           >
             <Skills />
           </Box>
@@ -275,7 +275,7 @@ function App() {
           <Box
             ref={achievementsRef}
             data-section-id="achievements"
-            sx={{ scrollMarginTop: "72px" }}
+            sx={{ scrollMarginTop: "25px" }}
           >
             <Credentials />
           </Box>
@@ -283,7 +283,7 @@ function App() {
           <Box
             ref={testimonialRef}
             data-section-id="testimonials"
-            sx={{ scrollMarginTop: "72px" }}
+            sx={{ scrollMarginTop: "25px" }}
           >
             <Testimonial />
           </Box>
@@ -291,7 +291,7 @@ function App() {
           <Box
             ref={contactRef}
             data-section-id="contact"
-            sx={{ scrollMarginTop: "72px" }}
+            sx={{ scrollMarginTop: "25px" }}
           >
             <Contact />
           </Box>

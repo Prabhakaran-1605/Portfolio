@@ -40,24 +40,64 @@ function Skills() {
     fontSize: "0.84rem",
     fontWeight: 600,
     whiteSpace: "nowrap",
-    bgcolor: isDark ? "#0F1420" : "#FFFFFF",
-    color: isDark ? "#F1F5F9" : "#0F172A",
-    border: `1px solid ${
-      isPrimary
-        ? isDark
-          ? "rgba(34,211,238,0.32)"
-          : "rgba(14,116,144,0.32)"
-        : isDark
-        ? "rgba(139,92,246,0.32)"
-        : "rgba(109,40,217,0.32)"
-    }`,
+    background: isPrimary
+      ? "linear-gradient(135deg, #FF7A59 0%, #F97316 48%, #FBBF24 100%)"
+      : "linear-gradient(135deg, #EC4899 0%, #BE185D 52%, #F97316 100%)",
+    color: "#FFFFFF",
+    border: "1px solid rgba(255,255,255,0.22)",
     boxShadow: isDark
-      ? "0 6px 18px rgba(0,0,0,0.32)"
-      : "0 2px 10px rgba(15,23,42,0.06)",
+      ? isPrimary
+        ? "0 8px 24px rgba(255,122,89,0.24), 0 0 18px rgba(251,191,36,0.12)"
+        : "0 8px 24px rgba(236,72,153,0.22), 0 0 18px rgba(249,115,22,0.10)"
+      : "0 8px 18px rgba(15,23,42,0.12)",
+    transition:
+      "transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease",
+    "&:hover": {
+      transform: "translateY(-3px) scale(1.035)",
+      filter: "saturate(1.18) brightness(1.06)",
+      boxShadow: isDark
+        ? "0 12px 30px rgba(255,122,89,0.34), 0 0 24px rgba(251,191,36,0.18)"
+        : "0 12px 24px rgba(15,23,42,0.18)",
+    },
   });
 
   return (
-    <Box id="skills" sx={{ py: { xs: 8, md: 11 }, position: "relative" }}>
+    <Box
+      id="skills"
+      sx={{
+        py: { xs: 8, md: 11 },
+        position: "relative",
+        overflow: "hidden",
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          top: "8%",
+          left: "-12%",
+          width: 420,
+          height: 420,
+          borderRadius: "50%",
+          background: isDark
+            ? "radial-gradient(circle, rgba(255,122,89,0.12), transparent 68%)"
+            : "radial-gradient(circle, rgba(249,115,22,0.10), transparent 68%)",
+          filter: "blur(18px)",
+          pointerEvents: "none",
+        },
+        "&::after": {
+          content: '""',
+          position: "absolute",
+          right: "-10%",
+          bottom: "12%",
+          width: 380,
+          height: 380,
+          borderRadius: "50%",
+          background: isDark
+            ? "radial-gradient(circle, rgba(236,72,153,0.11), transparent 68%)"
+            : "radial-gradient(circle, rgba(190,24,93,0.08), transparent 68%)",
+          filter: "blur(18px)",
+          pointerEvents: "none",
+        },
+      }}
+    >
       <Container maxWidth="lg">
         <SectionHeader
           index="04"
@@ -140,8 +180,13 @@ function Skills() {
                 isDark ? "rgba(148,163,184,0.28)" : "#CBD5E1"
               }`,
               color: isDark ? "#E2E8F0" : "#0F172A",
+              background:
+                "linear-gradient(135deg, rgba(255,122,89,0.10), rgba(236,72,153,0.10), rgba(251,191,36,0.10))",
               "&:hover": {
-                borderColor: isDark ? "#22D3EE" : "#0E7490",
+                borderColor: isDark ? "#FBBF24" : "#C2410C",
+                boxShadow: isDark
+                  ? "0 8px 24px rgba(255,122,89,0.18)"
+                  : "0 8px 18px rgba(15,23,42,0.10)",
               },
             }}
           >
@@ -154,7 +199,6 @@ function Skills() {
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 4 }}>
             {SKILL_CATEGORIES.map((cat) => {
               const active = cat.id === selectedId;
-              const catColor = getAccent(cat.accent, isDark);
               return (
                 <Box
                   key={cat.id}
@@ -174,7 +218,7 @@ function Skills() {
                     bgcolor: active ? "transparent" : isDark ? "#0F1420" : "#FFFFFF",
                     color: active
                       ? isDark
-                        ? "#07080D"
+                        ? "#120D18"
                         : "#FFFFFF"
                       : isDark
                       ? "#CBD5E1"
@@ -200,7 +244,8 @@ function Skills() {
                         position: "absolute",
                         inset: 0,
                         borderRadius: 999,
-                        background: catColor,
+                        background:
+                          "linear-gradient(135deg, #FF7A59 0%, #EC4899 55%, #FBBF24 100%)",
                         zIndex: 0,
                       }}
                     />
@@ -312,7 +357,13 @@ function Skills() {
                         <TiltSpotlightCard
                           accent={cat.accent}
                           intensity={2.5}
-                          sx={{ p: 2.7 }}
+                          sx={{
+                            p: 2.7,
+                            borderTop: `3px solid ${catColor}`,
+                            background: isDark
+                              ? "linear-gradient(145deg, rgba(15,20,32,0.96), rgba(15,20,32,0.88))"
+                              : "linear-gradient(145deg, #FFFFFF 0%, #FFF7ED 100%)",
+                          }}
                         >
                           <Box
                             sx={{

@@ -120,7 +120,7 @@ function Navbar({ scrollToSection, sections, activeSection, mode, onToggleMode }
                 {PERSONAL_INFO.firstName}
                 <Box
                   component="span"
-                  sx={{ color: isDark ? "#22D3EE" : "#1D4ED8" }}
+                  sx={{ color: isDark ? "#FF7A59" : "#C2410C" }}
                 >
                   .
                 </Box>
@@ -185,14 +185,14 @@ function Navbar({ scrollToSection, sections, activeSection, mode, onToggleMode }
                         fontWeight: isActive ? 700 : 500,
                         color: isActive
                           ? isDark
-                            ? "#22D3EE"
-                            : "#1D4ED8"
+                            ? "#FF7A59"
+                            : "#C2410C"
                           : isDark
                           ? "#CBD5E1"
                           : "#334155",
                         "&:hover": {
                           bgcolor: "transparent",
-                          color: isDark ? "#22D3EE" : "#1D4ED8",
+                          color: isDark ? "#FF7A59" : "#C2410C",
                         },
                       }}
                     >
@@ -213,7 +213,7 @@ function Navbar({ scrollToSection, sections, activeSection, mode, onToggleMode }
                   border: `1px solid ${
                     isDark ? "rgba(148,163,184,0.22)" : "rgba(15,23,42,0.12)"
                   }`,
-                  color: isDark ? "#F5B041" : "#1D4ED8",
+                  color: isDark ? "#FBBF24" : "#C2410C",
                   bgcolor: isDark
                     ? "rgba(255,255,255,0.04)"
                     : "rgba(255,255,255,0.8)",
@@ -234,7 +234,7 @@ function Navbar({ scrollToSection, sections, activeSection, mode, onToggleMode }
                 aria-label="Toggle color theme"
                 onClick={onToggleMode}
                 sx={{
-                  color: isDark ? "#F5B041" : "#1D4ED8",
+                  color: isDark ? "#FBBF24" : "#C2410C",
                   border: `1px solid ${
                     isDark ? "rgba(148,163,184,0.22)" : "rgba(15,23,42,0.12)"
                   }`,
@@ -287,7 +287,7 @@ function Navbar({ scrollToSection, sections, activeSection, mode, onToggleMode }
             sx={{
               fontFamily: "'Space Grotesk', sans-serif",
               fontWeight: 700,
-              color: isDark ? "#22D3EE" : "#1D4ED8",
+              color: isDark ? "#FF7A59" : "#C2410C",
             }}
           >
             Navigation
@@ -316,7 +316,7 @@ function Navbar({ scrollToSection, sections, activeSection, mode, onToggleMode }
                     mb: 0.6,
                     position: "relative",
                     borderLeft: isActive
-                      ? `3px solid ${isDark ? "#22D3EE" : "#1D4ED8"}`
+                      ? `3px solid ${isDark ? "#FF7A59" : "#C2410C"}`
                       : "3px solid transparent",
                     bgcolor: isActive
                       ? isDark
@@ -325,8 +325,8 @@ function Navbar({ scrollToSection, sections, activeSection, mode, onToggleMode }
                       : "transparent",
                     color: isActive
                       ? isDark
-                        ? "#22D3EE"
-                        : "#1D4ED8"
+                        ? "#FF7A59"
+                        : "#C2410C"
                       : isDark
                       ? "#E2E8F0"
                       : "#0F172A",

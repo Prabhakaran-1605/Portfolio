@@ -183,7 +183,7 @@ const Contact = () => {
               style={{ height: "100%" }}
             >
               <TiltSpotlightCard
-                accent="#22D3EE"
+                accent="#FF7A59"
                 intensity={3.5}
                 sx={{
                   p: { xs: 3, sm: 3.6 },
@@ -251,7 +251,7 @@ const Contact = () => {
                     }}
                   >
                     <EmailRoundedIcon
-                      sx={{ color: isDark ? "#22D3EE" : "#1D4ED8", flexShrink: 0 }}
+                      sx={{ color: isDark ? "#FF7A59" : "#C2410C", flexShrink: 0 }}
                     />
                     <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis" }}>
                       {PERSONAL_INFO.email}
@@ -262,7 +262,7 @@ const Contact = () => {
                       size="small"
                       aria-label="Copy email"
                       onClick={handleCopyEmail}
-                      sx={{ color: isDark ? "#22D3EE" : "#1D4ED8" }}
+                      sx={{ color: isDark ? "#FF7A59" : "#C2410C" }}
                     >
                       {copied ? (
                         <CheckRoundedIcon fontSize="small" />
@@ -297,7 +297,7 @@ const Contact = () => {
                         : "#CBD5E1"
                     }`,
                     "&:hover": {
-                      borderColor: isDark ? "#22D3EE" : "#1D4ED8",
+                      borderColor: isDark ? "#FF7A59" : "#C2410C",
                     },
                   }}
                 >
@@ -358,8 +358,8 @@ const Contact = () => {
                                 : "rgba(15,23,42,0.14)"
                             }`,
                             "&:hover": {
-                              color: isDark ? "#22D3EE" : "#1D4ED8",
-                              borderColor: isDark ? "#22D3EE" : "#1D4ED8",
+                              color: isDark ? "#FF7A59" : "#C2410C",
+                              borderColor: isDark ? "#FF7A59" : "#C2410C",
                             },
                           }}
                         >
@@ -383,7 +383,7 @@ const Contact = () => {
               style={{ height: "100%" }}
             >
               <TiltSpotlightCard
-                accent="#8B5CF6"
+                accent="#FBBF24"
                 intensity={2.5}
                 sx={{ p: { xs: 3, sm: 3.6 } }}
               >

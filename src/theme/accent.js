@@ -4,24 +4,24 @@
  * accents in light mode so text, chips, icons, and borders stay razor-sharp.
  */
 const LIGHT_ACCENT_MAP = {
-  "#22D3EE": "#0E7490",
+  "#FF7A59": "#C2410C",
   "#38BDF8": "#0369A1",
-  "#8B5CF6": "#6D28D9",
+  "#FBBF24": "#BE185D",
   "#10B981": "#047857",
   "#F59E0B": "#B45309",
-  "#F5B041": "#B45309",
+  "#FBBF24": "#B45309",
   "#EC4899": "#BE185D",
   "#A855F7": "#7E22CE",
   "#14B8A6": "#0F766E",
   "#F97316": "#C2410C",
-  "#60A5FA": "#1D4ED8",
-  "#06B6D4": "#0E7490",
-  "#84CC16": "#4D7C0F",
+  "#60A5FA": "#C2410C",
+  "#06B6D4": "#C2410C",
+  "#FBBF24": "#BE185D",
   "#64748B": "#475569",
 };
 
 export function getAccent(color, isDark) {
-  if (!color) return isDark ? "#22D3EE" : "#0E7490";
+  if (!color) return isDark ? "#FF7A59" : "#C2410C";
   if (isDark) return color;
   return LIGHT_ACCENT_MAP[color.toUpperCase()] || color;
 }

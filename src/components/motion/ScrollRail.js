@@ -37,8 +37,8 @@ function ScrollRail({ sections, activeSection, onSelect }) {
           height: "3px",
           zIndex: 1400,
           background: isDark
-            ? "linear-gradient(90deg, #22D3EE 0%, #8B5CF6 55%, #F5B041 100%)"
-            : "linear-gradient(90deg, #1D4ED8 0%, #6D28D9 55%, #D97706 100%)",
+            ? "linear-gradient(90deg, #FF7A59 0%, #FBBF24 55%, #FBBF24 100%)"
+            : "linear-gradient(90deg, #C2410C 0%, #BE185D 55%, #D97706 100%)",
           boxShadow: isDark ? "0 0 12px rgba(34,211,238,0.65)" : "none",
         }}
       />
@@ -90,8 +90,8 @@ function ScrollRail({ sections, activeSection, onSelect }) {
                   transition: "all 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
                   bgcolor: isActive
                     ? isDark
-                      ? "#22D3EE"
-                      : "#1D4ED8"
+                      ? "#FF7A59"
+                      : "#C2410C"
                     : isDark
                     ? "rgba(148,163,184,0.35)"
                     : "rgba(15,23,42,0.22)",
@@ -101,7 +101,7 @@ function ScrollRail({ sections, activeSection, onSelect }) {
                       : "0 0 8px rgba(29,78,216,0.45)"
                     : "none",
                   "&:hover": {
-                    bgcolor: isDark ? "#22D3EE" : "#1D4ED8",
+                    bgcolor: isDark ? "#FF7A59" : "#C2410C",
                     transform: "scale(1.15)",
                   },
                 }}

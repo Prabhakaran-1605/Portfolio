@@ -44,7 +44,7 @@ function SectionHeader({ index, eyebrow, title, subtitle, align = "center" }) {
           fontWeight: 700,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
-          color: isDark ? "#22D3EE" : "#0E7490",
+          color: isDark ? "#FF7A59" : "#C2410C",
         }}
       >
         <span>{index}</span>
@@ -103,8 +103,8 @@ function SectionHeader({ index, eyebrow, title, subtitle, align = "center" }) {
           borderRadius: "999px",
           transformOrigin: align === "center" ? "center" : "left",
           background: isDark
-            ? "linear-gradient(90deg, #22D3EE, #8B5CF6)"
-            : "linear-gradient(90deg, #0E7490, #6D28D9)",
+            ? "linear-gradient(90deg, #FF7A59, #FBBF24)"
+            : "linear-gradient(90deg, #C2410C, #BE185D)",
         }}
       />
     </Box>

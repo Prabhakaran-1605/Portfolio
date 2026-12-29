@@ -74,7 +74,7 @@ function Projects() {
                     fontFamily: "'Space Grotesk', sans-serif",
                     color: active
                       ? isDark
-                        ? "#07080D"
+                        ? "#120D18"
                         : "#FFFFFF"
                       : isDark
                       ? "#CBD5E1"
@@ -95,8 +95,8 @@ function Projects() {
                         inset: 0,
                         borderRadius: 999,
                         background: isDark
-                          ? "linear-gradient(135deg, #22D3EE, #8B5CF6)"
-                          : "linear-gradient(135deg, #0E7490, #6D28D9)",
+                          ? "linear-gradient(135deg, #FF7A59, #FBBF24)"
+                          : "linear-gradient(135deg, #C2410C, #BE185D)",
                         zIndex: 0,
                       }}
                     />

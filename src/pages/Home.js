@@ -64,47 +64,6 @@ function Home({ onExploreProjects, onContact }) {
               initial="hidden"
               animate="visible"
             >
-              {/* Status Badge */}
-              <motion.div variants={fadeUp}>
-                <Box
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 1,
-                    px: 1.8,
-                    py: 0.65,
-                    mb: 2.5,
-                    borderRadius: "999px",
-                    border: `1px solid ${
-                      isDark
-                        ? "rgba(16,185,129,0.35)"
-                        : "rgba(16,185,129,0.4)"
-                    }`,
-                    bgcolor: isDark
-                      ? "rgba(16,185,129,0.1)"
-                      : "rgba(16,185,129,0.08)",
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: "0.74rem",
-                    fontWeight: 600,
-                    color: isDark ? "#34D399" : "#047857",
-                  }}
-                >
-                  <Box
-                    component={motion.span}
-                    animate={{ scale: [1, 1.5, 1], opacity: [1, 0.45, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    sx={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: "50%",
-                      bgcolor: "#10B981",
-                      boxShadow: "0 0 10px #10B981",
-                    }}
-                  />
-                  Open to Senior Full Stack &amp; MERN Roles
-                </Box>
-              </motion.div>
-
               {/* Name Display */}
               <motion.div variants={fadeUp}>
                 <Typography
@@ -125,8 +84,8 @@ function Home({ onExploreProjects, onContact }) {
                     sx={{
                       display: "block",
                       background: isDark
-                        ? "linear-gradient(95deg, #22D3EE 0%, #8B5CF6 55%, #F5B041 100%)"
-                        : "linear-gradient(95deg, #0E7490 0%, #6D28D9 60%, #B45309 100%)",
+                        ? "linear-gradient(95deg, #FF7A59 0%, #FBBF24 55%, #FBBF24 100%)"
+                        : "linear-gradient(95deg, #C2410C 0%, #BE185D 60%, #B45309 100%)",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                     }}
@@ -147,7 +106,7 @@ function Home({ onExploreProjects, onContact }) {
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: { xs: "0.95rem", sm: "1.1rem" },
                     fontWeight: 600,
-                    color: isDark ? "#22D3EE" : "#1D4ED8",
+                    color: isDark ? "#FF7A59" : "#C2410C",
                   }}
                 >
                   <Box component="span" sx={{ opacity: 0.65 }}>
@@ -194,7 +153,7 @@ function Home({ onExploreProjects, onContact }) {
                         sx={{
                           fontSize: 18,
                           mt: "3px",
-                          color: isDark ? "#22D3EE" : "#1D4ED8",
+                          color: isDark ? "#FF7A59" : "#C2410C",
                         }}
                       />
                       <Typography
@@ -269,7 +228,7 @@ function Home({ onExploreProjects, onContact }) {
                           ? "rgba(255,255,255,0.03)"
                           : "rgba(255,255,255,0.75)",
                         "&:hover": {
-                          borderColor: isDark ? "#22D3EE" : "#1D4ED8",
+                          borderColor: isDark ? "#FF7A59" : "#C2410C",
                           bgcolor: isDark
                             ? "rgba(34,211,238,0.08)"
                             : "rgba(29,78,216,0.06)",
@@ -316,8 +275,8 @@ function Home({ onExploreProjects, onContact }) {
                               ? "rgba(255,255,255,0.04)"
                               : "rgba(255,255,255,0.8)",
                             "&:hover": {
-                              color: isDark ? "#22D3EE" : "#1D4ED8",
-                              borderColor: isDark ? "#22D3EE" : "#1D4ED8",
+                              color: isDark ? "#FF7A59" : "#C2410C",
+                              borderColor: isDark ? "#FF7A59" : "#C2410C",
                             },
                           }}
                         >
@@ -362,7 +321,7 @@ function Home({ onExploreProjects, onContact }) {
                           fontWeight: 700,
                           fontSize: { xs: "1.5rem", sm: "1.7rem" },
                           lineHeight: 1.1,
-                          color: isDark ? "#22D3EE" : "#0E7490",
+                          color: isDark ? "#FF7A59" : "#C2410C",
                         }}
                       >
                         <CountUpNumber

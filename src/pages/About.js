@@ -35,7 +35,7 @@ const PILLARS = [
     icon: <LayersRoundedIcon />,
     title: "Clean Architecture",
     text: "Modular React, Next.js & MERN codebases built for long-term scalability and maintainability.",
-    accent: "#22D3EE",
+    accent: "#FF7A59",
   },
   {
     icon: <SpeedRoundedIcon />,
@@ -47,7 +47,7 @@ const PILLARS = [
     icon: <AutoAwesomeRoundedIcon />,
     title: "AI-Augmented Velocity",
     text: "Leveraging Claude, Cursor, LangChain & vector workflows to accelerate delivery and debugging.",
-    accent: "#8B5CF6",
+    accent: "#FBBF24",
   },
   {
     icon: <TerminalRoundedIcon />,
@@ -68,7 +68,7 @@ function About() {
           index="01"
           eyebrow="About Me"
           title="Engineering Scalable Web Systems with Craft & Precision"
-          subtitle="Full Stack Developer | MERN Stack Developer — 4 years of production delivery across EdTech and enterprise FinOps."
+          subtitle="Full Stack MERN Developer — 4 years of production delivery across EdTech and enterprise FinOps."
         />
 
         <Grid container spacing={{ xs: 4, md: 5 }} alignItems="stretch">
@@ -82,7 +82,7 @@ function About() {
               style={{ height: "100%" }}
             >
               <TiltSpotlightCard
-                accent="#22D3EE"
+                accent="#FF7A59"
                 sx={{
                   p: 2.5,
                   display: "flex",
@@ -147,7 +147,7 @@ function About() {
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: "0.78rem",
                     fontWeight: 600,
-                    color: isDark ? "#22D3EE" : "#0E7490",
+                    color: isDark ? "#FF7A59" : "#C2410C",
                     mt: 0.4,
                     mb: 1.8,
                   }}
@@ -208,7 +208,7 @@ function About() {
                       fontWeight: 700,
                       letterSpacing: "0.08em",
                       textTransform: "uppercase",
-                      color: isDark ? "#22D3EE" : "#0E7490",
+                      color: isDark ? "#FF7A59" : "#C2410C",
                       mb: 1.4,
                     }}
                   >
@@ -259,7 +259,7 @@ function About() {
                             bgcolor: isDark
                               ? "rgba(34,211,238,0.12)"
                               : "rgba(14,116,144,0.1)",
-                            color: isDark ? "#22D3EE" : "#0E7490",
+                            color: isDark ? "#FF7A59" : "#C2410C",
                           }}
                         >
                           {row.icon}
@@ -289,7 +289,7 @@ function About() {
                                 textOverflow: "ellipsis",
                                 whiteSpace: "nowrap",
                                 "&:hover": {
-                                  color: isDark ? "#22D3EE" : "#0E7490",
+                                  color: isDark ? "#FF7A59" : "#C2410C",
                                 },
                               }}
                             >
@@ -366,8 +366,8 @@ function About() {
                             isDark ? "rgba(148,163,184,0.2)" : "#CBD5E1"
                           }`,
                           "&:hover": {
-                            color: isDark ? "#22D3EE" : "#0E7490",
-                            borderColor: isDark ? "#22D3EE" : "#0E7490",
+                            color: isDark ? "#FF7A59" : "#C2410C",
+                            borderColor: isDark ? "#FF7A59" : "#C2410C",
                           },
                         }}
                       >
@@ -418,7 +418,7 @@ function About() {
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
-                <TiltSpotlightCard accent="#8B5CF6" intensity={3} sx={{ p: { xs: 2.8, sm: 3.5 } }}>
+                <TiltSpotlightCard accent="#FBBF24" intensity={3} sx={{ p: { xs: 2.8, sm: 3.5 } }}>
                   <Typography
                     sx={{
                       fontFamily: "'JetBrains Mono', monospace",
@@ -426,7 +426,7 @@ function About() {
                       letterSpacing: "0.08em",
                       textTransform: "uppercase",
                       fontWeight: 700,
-                      color: isDark ? "#A78BFA" : "#6D28D9",
+                      color: isDark ? "#A78BFA" : "#BE185D",
                       mb: 1.4,
                     }}
                   >

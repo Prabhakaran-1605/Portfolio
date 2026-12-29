@@ -2,7 +2,7 @@ export const PERSONAL_INFO = {
   name: "Prabhakaran Haribaskar",
   firstName: "Prabhakaran",
   lastName: "Haribaskar",
-  roleTitle: "Full Stack Developer | MERN Stack Developer",
+  roleTitle: "Full Stack MERN Developer",
   roles: [
     "Full Stack Developer",
     "React & Next.js Engineer",
@@ -39,7 +39,7 @@ export const SKILL_CATEGORIES = [
     id: "languages",
     label: "Languages",
     fullTitle: "Programming Languages",
-    accent: "#22D3EE",
+    accent: "#FF7A59",
     summary: "Core foundations for type-safe, semantic, and data-driven engineering.",
     skills: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "SQL"],
   },
@@ -71,7 +71,7 @@ export const SKILL_CATEGORIES = [
     id: "state",
     label: "State & Data",
     fullTitle: "State Management & Data Fetching",
-    accent: "#8B5CF6",
+    accent: "#FBBF24",
     summary: "Predictable client state and resilient async cache synchronization.",
     skills: [
       "Redux Toolkit",
@@ -197,7 +197,7 @@ export const SKILL_CATEGORIES = [
     id: "practices",
     label: "Practices",
     fullTitle: "Version Control & Practices",
-    accent: "#84CC16",
+    accent: "#FBBF24",
     summary: "Collaborative delivery grounded in clean Git and Agile rhythm.",
     skills: [
       "Git",
@@ -249,7 +249,7 @@ export const ORBIT_LAYERS = [
   {
     id: "frontend",
     label: "Frontend",
-    color: "#22D3EE",
+    color: "#FF7A59",
     tagline: "SSR, SSG & Fluid UI",
     items: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "MUI", "Framer Motion"],
   },
@@ -277,7 +277,7 @@ export const ORBIT_LAYERS = [
   {
     id: "cloud",
     label: "DevOps",
-    color: "#8B5CF6",
+    color: "#FBBF24",
     tagline: "Deploy & Observe",
     items: ["AWS", "Docker", "GitHub Actions", "CI/CD", "Prometheus", "Grafana"],
   },
@@ -292,7 +292,7 @@ export const WORK_EXPERIENCE = [
     period: "June 2026 – September 2026",
     project: "Archer – Medical Education & Exam Preparation Platform",
     badge: "EdTech • B2B & B2C",
-    accent: "#22D3EE",
+    accent: "#FF7A59",
     highlights: [
       "Developed and maintained Archer, an EdTech platform supporting exam preparation for Nursing and Medical students across B2B and B2C business models.",
       "Built scalable full-stack applications using React.js, Next.js, Node.js, Express.js, and TypeScript.",
@@ -329,7 +329,7 @@ export const WORK_EXPERIENCE = [
     period: "January 2023 – May 2026",
     project: "FinOps Cloud Management & Cost Optimization Platforms",
     badge: "Enterprise FinOps • 3+ yrs",
-    accent: "#8B5CF6",
+    accent: "#FBBF24",
     highlights: [
       "Designed and developed scalable full-stack applications using the MERN stack for enterprise cloud management and FinOps platforms.",
       "Built responsive, data-intensive interfaces using React.js, Next.js, Material UI, and Redux Toolkit.",
@@ -391,7 +391,7 @@ export const PROJECTS = [
     category: "Personal",
     title: "Local Study Assistant Agent",
     subtitle: "Full-Stack MERN Study Application with Local Ollama AI",
-    accent: "#8B5CF6",
+    accent: "#FBBF24",
     description:
       "A full-stack MERN study application that runs AI features locally through Ollama. It supports PDF and TXT study material, MongoDB-backed documents and chat history, and document-aware learning tools.",
     bullets: [
@@ -474,7 +474,7 @@ export const PROJECTS = [
     category: "Personal",
     title: "Personal Portfolio Website",
     subtitle: "Mobile-First Interactive Developer Showcase",
-    accent: "#22D3EE",
+    accent: "#FF7A59",
     description:
       "Built and deployed a mobile-first personal portfolio with responsive themes and motion choreography. Integrated EmailJS for serverless direct contact without a backend, reducing response time by 40%.",
     bullets: [
@@ -494,7 +494,7 @@ export const PROJECTS = [
     category: "Work Platforms",
     title: "Archer — Medical Education Platform",
     subtitle: "KodeAstra Innovations • June 2026 – September 2026",
-    accent: "#8B5CF6",
+    accent: "#FBBF24",
     description:
       "Multi-portal EdTech platform empowering Nursing and Medical students with exam preparation across both B2B and B2C business models.",
     bullets: [
@@ -564,7 +564,7 @@ export const ACHIEVEMENTS = [
     secondaryLabel: "High-impact vulnerabilities reported",
     description:
       "Secured 2nd place in the Internal Bug Bounty Program by identifying and reporting high-impact UI and API vulnerabilities, contributing to improved application security and reliability.",
-    accent: "#22D3EE",
+    accent: "#FF7A59",
   },
 ];
 
@@ -590,7 +590,7 @@ export const CERTIFICATIONS = [
     title: "Full Stack Web Development (MERN Stack)",
     issuer: "Pro Stack Academy",
     code: "MERN-FS",
-    accent: "#8B5CF6",
+    accent: "#FBBF24",
     focus: "End-to-end engineering with MongoDB, Express.js, React.js, and Node.js.",
   },
 ];
@@ -602,7 +602,7 @@ export const TESTIMONIALS = [
     feedback:
       "I've had the pleasure of working with Prabhakaran HariBaskar. He has an innate ability to take complex requirements and turn them into efficient, scalable, and user-friendly applications.",
     initials: "SR",
-    accent: "#22D3EE",
+    accent: "#FF7A59",
   },
   {
     name: "Ravinadh",
@@ -610,7 +610,7 @@ export const TESTIMONIALS = [
     feedback:
       "I had the privilege of collaborating with Prabhakaran HariBaskar, a highly skilled MERN Stack Developer. He excels at breaking down complex problems and delivering robust, scalable, and user-centered applications.",
     initials: "RV",
-    accent: "#8B5CF6",
+    accent: "#FBBF24",
   },
   {
     name: "Haseena",

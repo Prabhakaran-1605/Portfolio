@@ -31,7 +31,7 @@ const Footer = ({ scrollToSection, sections }) => {
         borderTop: `1px solid ${
           isDark ? "rgba(148,163,184,0.16)" : "#E2E8F0"
         }`,
-        bgcolor: isDark ? "#07080D" : "#FFFFFF",
+        bgcolor: isDark ? "#120D18" : "#FFFFFF",
       }}
     >
       <Container maxWidth="lg">
@@ -57,7 +57,7 @@ const Footer = ({ scrollToSection, sections }) => {
               {PERSONAL_INFO.name}
               <Box
                 component="span"
-                sx={{ color: isDark ? "#22D3EE" : "#1D4ED8" }}
+                sx={{ color: isDark ? "#FF7A59" : "#C2410C" }}
               >
                 .
               </Box>
@@ -93,7 +93,7 @@ const Footer = ({ scrollToSection, sections }) => {
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   color: isDark ? "#CBD5E1" : "#334155",
-                  "&:hover": { color: isDark ? "#22D3EE" : "#1D4ED8" },
+                  "&:hover": { color: isDark ? "#FF7A59" : "#C2410C" },
                 }}
               >
                 {item.label}
@@ -143,8 +143,8 @@ const Footer = ({ scrollToSection, sections }) => {
                         : "rgba(15,23,42,0.14)"
                     }`,
                     "&:hover": {
-                      color: isDark ? "#22D3EE" : "#1D4ED8",
-                      borderColor: isDark ? "#22D3EE" : "#1D4ED8",
+                      color: isDark ? "#FF7A59" : "#C2410C",
+                      borderColor: isDark ? "#FF7A59" : "#C2410C",
                     },
                   }}
                 >

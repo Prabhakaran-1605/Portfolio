@@ -55,7 +55,7 @@ function Experience() {
         {/* Scroll-Linked Work Experience Spine */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, mb: 3.5 }}>
           <WorkOutlineRoundedIcon
-            sx={{ color: isDark ? "#22D3EE" : "#1D4ED8" }}
+            sx={{ color: isDark ? "#FF7A59" : "#C2410C" }}
           />
           <Typography
             sx={{
@@ -105,8 +105,8 @@ function Experience() {
                 height: "100%",
                 borderRadius: "999px",
                 background: isDark
-                  ? "linear-gradient(180deg, #22D3EE 0%, #8B5CF6 60%, #10B981 100%)"
-                  : "linear-gradient(180deg, #1D4ED8 0%, #6D28D9 60%, #059669 100%)",
+                  ? "linear-gradient(180deg, #FF7A59 0%, #FBBF24 60%, #10B981 100%)"
+                  : "linear-gradient(180deg, #C2410C 0%, #BE185D 60%, #059669 100%)",
                 boxShadow: isDark ? "0 0 14px rgba(34,211,238,0.65)" : "none",
               }}
             />
@@ -136,7 +136,7 @@ function Experience() {
                     width: 18,
                     height: 18,
                     borderRadius: "50%",
-                    bgcolor: isDark ? "#07080D" : "#F8FAFC",
+                    bgcolor: isDark ? "#120D18" : "#F8FAFC",
                     border: `3px solid ${eColor}`,
                     boxShadow: isDark ? `0 0 16px ${eColor}88` : `0 0 0 4px ${eColor}1F`,
                     zIndex: 2,
@@ -194,7 +194,7 @@ function Experience() {
                               fontWeight: 700,
                               fontSize: "1.2rem",
                               color: "#FFFFFF",
-                              background: `linear-gradient(135deg, ${eColor}, #6D28D9)`,
+                              background: `linear-gradient(135deg, ${eColor}, #BE185D)`,
                               boxShadow: `0 8px 20px ${eColor}38`,
                               flexShrink: 0,
                             }}
@@ -386,7 +386,7 @@ function Experience() {
 
         {/* Education Grid */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, mb: 3 }}>
-          <SchoolRoundedIcon sx={{ color: isDark ? "#F5B041" : "#B45309" }} />
+          <SchoolRoundedIcon sx={{ color: isDark ? "#FBBF24" : "#B45309" }} />
           <Typography
             sx={{
               fontFamily: "'Space Grotesk', sans-serif",
@@ -410,7 +410,7 @@ function Experience() {
                 style={{ height: "100%" }}
               >
                 <TiltSpotlightCard
-                  accent={edu.primary ? "#F5B041" : "#64748B"}
+                  accent={edu.primary ? "#FBBF24" : "#64748B"}
                   intensity={4}
                   sx={{ p: 2.6, display: "flex", flexDirection: "column" }}
                 >
@@ -437,7 +437,7 @@ function Experience() {
                           fontWeight: 700,
                           color: edu.primary
                             ? isDark
-                              ? "#F5B041"
+                              ? "#FBBF24"
                               : "#D97706"
                             : isDark
                             ? "#94A3B8"
@@ -503,7 +503,7 @@ function Experience() {
                         fontWeight: 700,
                         color: edu.primary
                           ? isDark
-                            ? "#F5B041"
+                            ? "#FBBF24"
                             : "#B45309"
                           : isDark
                           ? "#E2E8F0"
